@@ -1,0 +1,5 @@
+cases: data/eval_cases.jsonl
+checks: checks:checks
+agent: agents:semantic_replay
+gate: gate.yml
+runs: 3

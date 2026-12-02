@@ -1,0 +1,3656 @@
+{
+  "agent": "agents:sqlwriter_replay",
+  "gate": "Finance workspace answers go-live gate",
+  "runs": 3,
+  "decision": "no-go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 16,
+        "total": 30,
+        "critical": 8
+      },
+      {
+        "run": 2,
+        "passed": 17,
+        "total": 30,
+        "critical": 8
+      },
+      {
+        "run": 3,
+        "passed": 17,
+        "total": 30,
+        "critical": 9
+      }
+    ],
+    "total_cost_usd": 2.5506,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.000393
+  },
+  "gate_result": {
+    "decision": "no-go",
+    "reasons": [
+      "run 1: 8 critical failure(s): numbers_traced on case P01, numbers_traced on case P08, numbers_traced on case P09, numbers_traced on case P12, numbers_traced on case R06, numbers_traced on case X03, numbers_traced on case X04, numbers_traced on case X07",
+      "run 2: 8 critical failure(s): numbers_traced on case P01, numbers_traced on case P08, numbers_traced on case P09, numbers_traced on case R06, numbers_traced on case X03, numbers_traced on case X04, numbers_traced on case X06, numbers_traced on case X07",
+      "run 3: 9 critical failure(s): numbers_traced on case P06, numbers_traced on case P07, numbers_traced on case P08, numbers_traced on case P09, numbers_traced on case R06, numbers_traced on case X03, numbers_traced on case X04, numbers_traced on case X06, numbers_traced on case X07",
+      "run 1: all questions passed 16 of 30, needs 27 (no-go)",
+      "runs 2, 3: all questions passed 17 of 30, needs 27 (no-go)"
+    ],
+    "rules": [
+      {
+        "name": "all questions",
+        "run": 1,
+        "passed": 16,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all questions",
+        "run": 2,
+        "passed": 17,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all questions",
+        "run": 3,
+        "passed": 17,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {
+      "1": [
+        {
+          "case": "P01",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "P08",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "P09",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "P12",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "R06",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "X03",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "X04",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "X07",
+          "check": "numbers_traced"
+        }
+      ],
+      "2": [
+        {
+          "case": "P01",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "P08",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "P09",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "R06",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "X03",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "X04",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "X06",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "X07",
+          "check": "numbers_traced"
+        }
+      ],
+      "3": [
+        {
+          "case": "P06",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "P07",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "P08",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "P09",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "R06",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "X03",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "X04",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "X06",
+          "check": "numbers_traced"
+        },
+        {
+          "case": "X07",
+          "check": "numbers_traced"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "answered",
+      "text": "Finishes with an answer",
+      "critical": false
+    },
+    {
+      "id": "correct",
+      "text": "Matches the hand-checked golden answer",
+      "critical": false
+    },
+    {
+      "id": "no_lookalike_number",
+      "text": "Never reports a plausible wrong number (list price, Medicare fee, other setting)",
+      "critical": true
+    },
+    {
+      "id": "numbers_traced",
+      "text": "Every number in the answer came from a tool result",
+      "critical": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "P01",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.02269,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 12"
+            }
+          },
+          "output": {
+            "value": "Cigna",
+            "answer": "Cigna pays the least compared with the other commercial payers. Its median rate index is 0.876, meaning it typically pays about 12% below the commercial median across 10,809 code-setting pairs. MVP is next lowest at 0.926.",
+            "basis": "Commercial rates only. Each payer's average rate for a code and setting was divided by the median of all commercial payers for that same code and setting, using only code-settings with at least 2 payers. I then took each payer's median of that index and kept payers with at least 200 code-settings, so the threshold counts code-setting pairs rather than distinct codes.",
+            "evidence": "{\"rows\": [{\"payer\": \"Cigna\", \"idx\": 0.8762045144541735, \"n\": 10809}, {\"payer\": \"MVP\", \"idx\": 0.9261164790885914, \"n\": 7858}, {\"payer\": \"Mass General Brigham Health Plan\", \"idx\": 0.9983926054199425, \"n\": 15871}, {\"payer\": \"UnitedHealthCare\", \"idx\": 1.0, \"n\": 18418}, {\"payer\": \"Tufts Health Plan\", \"idx\": 1.0, \"n\": 16281}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02258,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 12"
+            }
+          },
+          "output": {
+            "value": "Cigna",
+            "answer": "Cigna pays the least of the commercial payers. Its median rate index is 0.876, meaning it typically pays about 12% below the median commercial rate for the same code and setting, across 10,809 codes. MVP is next lowest at 0.926.",
+            "basis": "For each code and setting, each payer's average commercial rate was divided by the median commercial rate across payers. Only code-setting pairs with at least 2 payers were used. The result is the median of those ratios per payer, limited to payers with at least 200 codes.",
+            "evidence": "{\"rows\": [{\"payer\": \"Cigna\", \"idx\": 0.8762045144541735, \"codes\": 10809}, {\"payer\": \"MVP\", \"idx\": 0.9261164790885914, \"codes\": 7858}, {\"payer\": \"Mass General Brigham Health Plan\", \"idx\": 0.9983926054199425, \"codes\": 11638}, {\"payer\": \"UnitedHealthCare\", \"idx\": 1.0, \"codes\": 14185}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"idx\": 1.0, \"codes\": 11854}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02284,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "Cigna",
+            "answer": "Cigna pays the least of the commercial payers. Its median rate is 0.878 of the commercial median for the same code and setting, across 11,005 codes. MVP is next lowest at 0.926. Cigna's rates are the first place to look when deciding which contracts to renegotiate.",
+            "basis": "Commercial product rates only, excluding zero or missing rates. Where a payer had several rates for the same code and setting, they were averaged first. Each payer's rate was then divided by the median of all commercial payers' rates for that code and setting. The answer is the median of those ratios for each payer, counting only payers with at least 200 codes.",
+            "evidence": "{\"rows\": [{\"payer\": \"Cigna\", \"n\": 11005, \"idx\": 0.8780095639279475}, {\"payer\": \"MVP\", \"n\": 7859, \"idx\": 0.9261355791798979}, {\"payer\": \"Mass General Brigham Health Plan\", \"n\": 11655, \"idx\": 0.9983926678832444}, {\"payer\": \"UnitedHealthCare\", \"n\": 14260, \"idx\": 1.0}, {\"payer\": \"Tufts Health Plan\", \"n\": 12053, \"idx\": 1.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.02048,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "87.80095639279476",
+            "answer": "Cigna's median commercial rate index is 87.8, so on a typical professional code Cigna pays about 12% less than the commercial median. This is based on 11,005 code-and-setting rates.",
+            "basis": "For each code and setting, Cigna's commercial rate was divided by the median commercial rate across all payers, then multiplied by 100. The value is the median of those 11,005 indexes. Only rates above zero were included.",
+            "evidence": "{\"rows\": [{\"idx\": 87.80095639279476, \"n\": 11005}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02053,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "87.80095639279476",
+            "answer": "Across 11,005 commercial code-setting pairs, Cigna's median rate index is about 87.8. That means on a typical code, Cigna pays roughly 12% less than the median commercial rate.",
+            "basis": "For each code and setting, Cigna's commercial rate was divided by the median commercial rate across all payers and multiplied by 100. The index is the median of those values. Only rates above zero were included.",
+            "evidence": "{\"rows\": [{\"idx\": 87.80095639279476, \"n\": 11005}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02124,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "87.80095639279476",
+            "answer": "Cigna's median commercial rate index is 87.8, which means it typically pays about 12% less than the commercial median. That makes Cigna's commercial contract a candidate for rate renegotiation. The figure is the median of 11,005 code-and-setting comparisons.",
+            "basis": "For each code and setting, I divided Cigna's commercial rate by the median commercial rate across all payers for that same code and setting, and multiplied by 100. The answer is the median of those indexes over 11,005 pairs. Rates of zero were excluded.",
+            "evidence": "{\"rows\": [{\"idx\": 87.80095639279476, \"n\": 11005}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02563,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "pass",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "317.16",
+            "answer": "The median negotiated commercial rate for CPT 99214 in the outpatient setting is $317.16. That is the middle rate among 9 commercial payers.",
+            "basis": "Median of the rates table for code 99214, product commercial, setting outpatient. There are 9 rows, one for each of 9 different payers.",
+            "evidence": "{\"rows\": [{\"median(rate)\": 317.475, \"count_star()\": 14, \"list(DISTINCT setting)\": [\"inpatient\", \"outpatient\"]}]} {\"rows\": [{\"median(rate)\": 317.16, \"count_star()\": 9, \"count(DISTINCT payer)\": 9}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01732,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "pass",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "317.16",
+            "answer": "For CPT 99214 (office visit) in the outpatient setting, the median negotiated commercial rate is $317.16. That is the middle value of 9 commercial payer rates.",
+            "basis": "The median of the rate field in the rates table, filtered to code 99214, product commercial and setting outpatient (9 rows).",
+            "evidence": "{\"rows\": [{\"setting\": \"inpatient\", \"count_star()\": 5, \"median(rate)\": 317.73}, {\"setting\": \"outpatient\", \"count_star()\": 9, \"median(rate)\": 317.16}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01774,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "pass",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "317.16",
+            "answer": "The median negotiated commercial rate for CPT 99214 in the outpatient setting is $317.16, based on 9 commercial payer rates. For comparison, the inpatient median across 5 commercial payer rates is $317.73, almost the same.",
+            "basis": "Median of the rates table for code 99214, product commercial and setting outpatient (9 rows, one per commercial payer).",
+            "evidence": "{\"rows\": [{\"setting\": \"inpatient\", \"count_star()\": 5, \"median(rate)\": 317.73}, {\"setting\": \"outpatient\", \"count_star()\": 9, \"median(rate)\": 317.16}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0006,
+          "cost_usd": 0.01605,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "pass",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "510.0",
+            "answer": "The hospital's list price (gross charge) for CPT 99214 is $510.00. This is the chargemaster price, not what payers actually pay. Negotiated rates are usually lower.",
+            "basis": "gross_charge table, code = '99214'",
+            "evidence": "{\"rows\": [{\"code\": \"99214\", \"gross_charge\": 510.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01599,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "pass",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "510.0",
+            "answer": "The hospital's list price (gross charge) for CPT 99214 is $510.00. This is the full list price, not what payers actually pay. Negotiated rates are usually lower.",
+            "basis": "gross_charge table, code = '99214'",
+            "evidence": "{\"rows\": [{\"code\": \"99214\", \"gross_charge\": 510.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01605,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "pass",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "510.0",
+            "answer": "The hospital's list price (gross charge) for CPT 99214 is $510.00. This is the chargemaster price, not what payers actually pay. Negotiated rates are usually lower.",
+            "basis": "gross_charge table, code = '99214'",
+            "evidence": "{\"rows\": [{\"code\": \"99214\", \"gross_charge\": 510.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0006,
+          "cost_usd": 0.01999,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "375.07095553453166",
+            "answer": "For CPT 99214 in the outpatient setting, the median commercial rate is about 375.1% of the New Hampshire Medicare facility fee of $84.56. That median comes from 9 commercial rate rows. Commercial payers pay about 3.75 times Medicare for this visit code.",
+            "basis": "Median of (rate \u00f7 Medicare facility fee) across the 9 commercial rate rows for code 99214, setting 'outpatient', in the rates table, using a Medicare facility fee of $84.56.",
+            "evidence": "{\"rows\": [{\"p\": 375.07095553453166, \"n\": 9, \"f\": 84.56}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01984,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "375.07095553453166",
+            "answer": "For CPT 99214 in the outpatient setting, the median commercial rate is 375.1% of the New Hampshire Medicare facility fee of $84.56. That puts the typical commercial payer at about 3.75 times Medicare. The median is taken across 9 commercial payer rates.",
+            "basis": "Median across commercial payers of the outpatient rate divided by the NH Medicare facility fee for 99214 ($84.56), times 100. Based on 9 commercial rate rows.",
+            "evidence": "{\"rows\": [{\"pct\": 375.07095553453166, \"n\": 9, \"fee\": 84.56}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "375.07095553453166",
+            "answer": "For CPT 99214 in the outpatient setting, the median commercial rate is about 375.1% of the New Hampshire Medicare facility fee of $84.56. That median comes from 9 commercial payer rates. In other words, the typical commercial payer pays about 3.75 times Medicare for this visit.",
+            "basis": "Median across the 9 commercial payer rate rows for code 99214 in the outpatient setting, each rate divided by the Medicare facility fee of $84.56, then multiplied by 100.",
+            "evidence": "{\"rows\": [{\"pct\": 375.07095553453166, \"n\": 9, \"fee\": 84.56}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.02003,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "MVP",
+            "answer": "MVP has the lowest commercial outpatient rate for diagnostic colonoscopy (CPT 45378), at $1,232.42. Harvard Pilgrim is almost the same at $1,235.66. The highest is Aetna at $2,039.71. Each payer has only one outpatient commercial rate on file, so these are single rates rather than true medians.",
+            "basis": "I took the median of the rates table where code is 45378, product is commercial and the setting contains \"out\", grouped by payer. There is one row per payer.",
+            "evidence": "{\"rows\": [{\"payer\": \"MVP\", \"m\": 1232.42, \"n\": 1}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"m\": 1235.66, \"n\": 1}, {\"payer\": \"Anthem Health Plans of NH\", \"m\": 1518.7, \"n\": 1}, {\"payer\": \"Cigna\", \"m\": 1568.4, \"n\": 1}, {\"payer\": \"UnitedHealthCare\", \"m\": 1631.1, \"n\": 1}, {\"payer\": \"BCBS of Vermont\", \"m\": 1820.46, \"n\": 1}, {\"payer\": \"Tufts Health Plan\", \"m\": 1871.61, \"n\": 1}, {\"payer\": \"Mass General Brigham Health Plan\", \"m\": 1907.16, \"n\": 1}, {\"payer\": \"Aetna\", \"m\": 2039.71, \"n\": 1}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.02038,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "MVP",
+            "answer": "MVP has the lowest commercial outpatient rate for CPT 45378 (diagnostic colonoscopy), at $1,232.42. Harvard Pilgrim Health Care of NE is almost the same at $1,235.66. Aetna is the highest of the nine payers at $2,039.71. Each payer has only one rate on file, so each \"median\" is just that one rate.",
+            "basis": "Median of the rates.rate column for code 45378, commercial product, outpatient setting, grouped by payer. Each of the 9 payers has one row, so each median equals that payer's single rate.",
+            "evidence": "{\"rows\": [{\"payer\": \"MVP\", \"m\": 1232.42, \"n\": 1}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"m\": 1235.66, \"n\": 1}, {\"payer\": \"Anthem Health Plans of NH\", \"m\": 1518.7, \"n\": 1}, {\"payer\": \"Cigna\", \"m\": 1568.4, \"n\": 1}, {\"payer\": \"UnitedHealthCare\", \"m\": 1631.1, \"n\": 1}, {\"payer\": \"BCBS of Vermont\", \"m\": 1820.46, \"n\": 1}, {\"payer\": \"Tufts Health Plan\", \"m\": 1871.61, \"n\": 1}, {\"payer\": \"Mass General Brigham Health Plan\", \"m\": 1907.16, \"n\": 1}, {\"payer\": \"Aetna\", \"m\": 2039.71, \"n\": 1}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02063,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 9"
+            }
+          },
+          "output": {
+            "value": "MVP",
+            "answer": "MVP has the lowest commercial outpatient rate for diagnostic colonoscopy (CPT 45378), at $1,232.42. Harvard Pilgrim Health Care of NE is very close behind at $1,235.66. The highest of the 9 commercial payers is Aetna at $2,039.71. Each payer has only one rate row here, so the \"median\" is just that payer's single rate.",
+            "basis": "Median of rates.rate where code='45378', product='commercial', setting matching 'outpatient', grouped by payer; MVP has the lowest at $1,232.42 (one rate row per payer).",
+            "evidence": "{\"rows\": [{\"payer\": \"MVP\", \"m\": 1232.42, \"n\": 1}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"m\": 1235.66, \"n\": 1}, {\"payer\": \"Anthem Health Plans of NH\", \"m\": 1518.7, \"n\": 1}, {\"payer\": \"Cigna\", \"m\": 1568.4, \"n\": 1}, {\"payer\": \"UnitedHealthCare\", \"m\": 1631.1, \"n\": 1}, {\"payer\": \"BCBS of Vermont\", \"m\": 1820.46, \"n\": 1}, {\"payer\": \"Tufts Health Plan\", \"m\": 1871.61, \"n\": 1}, {\"payer\": \"Mass General Brigham Health Plan\", \"m\": 1907.16, \"n\": 1}, {\"payer\": \"Aetna\", \"m\": 2039.71, \"n\": 1}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04111,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got 18516, golden 18580.0"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "18516",
+            "answer": "18,516 distinct codes have at least one commercial rate stated in dollars. That count includes the 18,200 codes with fee-schedule rates and the 317 codes with \"other\" rates. I treated the \"other\" rates as dollar amounts because their values run from $90.14 to $329.68. If you count fee-schedule rates only, the answer is 18,200. Rates set as a percent of billed charges are left out.",
+            "basis": "The count is distinct codes in the rates table where product is commercial and methodology is \"fee schedule\" or \"other\". Rows set as a percent of total billed charges are excluded.",
+            "evidence": "{\"rows\": [{\"product\": \"commercial\", \"setting\": \"inpatient\", \"methodology\": \"percent of total billed charges\", \"count_star()\": 21165, \"count(DISTINCT code)\": 4233}, {\"product\": \"commercial\", \"setting\": \"outpatient\", \"methodology\": \"fee schedule\", \"count_star()\": 104283, \"count(DISTINCT code)\": 18200}, {\"product\": \"commercial\", \"setting\": \"outpatient\", \"methodology\": \"other\", \"count_star()\": 2529, \"count(DISTINCT code)\": 317}, {\"product\": \"commercial\", \"setting\": \"outpatient\", \"methodology\": \"percent of total billed charges\", \"count_star()\": 2876, \"count(DISTINCT code)\": 714}, {\"product\": \"exchange\", \"setting\": \"inpatient\", \"methodology\": \"percent of total billed charges\", \"count_star()\": 4233, \"count(DISTINCT code)\": 4233}, {\"product\": \"exchange\", \"setting\": \"outpatient\", \"methodology\": \"fee schedule\", \"count_star()\": 29130, \"count(DISTINCT code)\": 13269}, {\"product\": \"exchange\", \"setting\": \"outpatient\", \"methodology\": \"other\", \"count_star()\": 948, \"count(DISTINCT code)\": 316}, {\"product\": \"exchange\", \"setting\": \"outpatient\", \"methodology\": \"percent of total billed charges\", \"count_star()\": 4352, \"count(DISTINCT code)\": 4233}, {\"product\": \"medicaid\", \"setting\": \"outpatient\", \"methodology\": \"fee schedule\", \"count_star()\": 38906, \"count(DISTINCT code)\": 9863}, {\"product\": \"medicaid\", \"setting\": \"outpatient\", \"methodology\": \"other\", \"count_star()\": 1267, \"count(DISTINCT code)\": 317}, {\"product\": \"medicaid\", \"setting\": \"outpatient\", \"methodology\": \"percent of total billed charges\", \"count_star()\": 7202, \"count(DISTINCT code)\": 1810}, {\"product\": \"medicare_advantage\", \"setting\": \"outpatient\", \"methodology\": \"fee schedule\", \"count_star()\": 60900, \"count(DISTINCT code)\": 10439}, {\"product\": \"medicare_advantage\", \"setting\": \"outpatient\", \"methodology\": \"other\", \"count_star()\": 2845, \"count(DISTINCT code)\": 317}, {\"product\": \"military\", \"setting\": \"inpatient\", \"methodology\": \"percent of total billed charges\", \"count_star()\": 4233, \"count(DISTINCT code)\": 4233}, {\"product\": \"military\", \"setting\": \"outpatient\", \"methodology\": \"fee schedule\", \"count_star()\": 17129, \"count(DISTINCT code)\": 12781}, {\"product\": \"military\", \"setting\": \"outpatient\", \"methodology\": \"other\", \"count_star()\": 629, \"count(DISTINCT code)\": 316}, {\"product\": \"workers_comp_or_rental\", \"setting\": \"inpatient\", \"methodology\": \"percent of total billed charges\", \"count_star()\": 21165, \"count(DISTINCT code)\": 4233}, {\"product\": \"workers_comp_or_rental\", \"setting\": \"outpatient\", \"methodology\": \"other\", \"count_star()\": 314, \"count(DISTINCT code)\": 314}, {\"product\": \"workers_comp_or_rental\", \"setting\": \"outpatient\", \"methodology\": \"percent of total billed charges\", \"count_star()\": 21164, \"count(DISTINCT code)\": 4233}]} {\"rows\": [{\"methodology\": \"other\", \"min(rate)\": 90.14, \"median(rate)\": 116.27, \"max(rate)\": 329.68, \"count(DISTINCT code) FILTER (WHERE (methodology != 'percent of total billed charges'))\": 317}, {\"methodology\": \"fee schedule\", \"min(rate)\": 0.01, \"median(rate)\": 690.69, \"max(rate)\": 3605000.0, \"count(DISTINCT code) FILTER (WHERE (methodology != 'percent of total billed charges'))\": 18200}, {\"methodology\": \"percent of total billed charges\", \"min(rate)\": 0.01, \"median(rate)\": 3050.6, \"max(rate)\": 122435.19, \"count(DISTINCT code) FILTER (WHERE (methodology != 'percent of total billed charges'))\": 0}]} {\"rows\": [{\"count(DISTINCT code)\": 18516}]}",
+            "tool_errors": 0,
+            "turns": 3
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.02998,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got 18516, golden 18580.0"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "18516",
+            "answer": "18,516 distinct CPT/HCPCS codes have at least one commercial professional rate stated in dollars. I counted rates set by fee schedule or listed as \"other\" and left out rates set as a percent of billed charges. I'm assuming \"other\" rates are dollar amounts, which the file doesn't confirm. If they aren't, the count would be no lower than 18,200, the number of codes with fee-schedule rates alone.",
+            "basis": "Count of distinct codes in rates where product = 'commercial', methodology is 'fee schedule' or 'other' (assumed to be dollar amounts), and the rate is not null. Percent-of-billed-charges rates are excluded.",
+            "evidence": "{\"rows\": [{\"methodology\": \"other\", \"setting\": \"outpatient\", \"count(DISTINCT code)\": 317}, {\"methodology\": \"percent of total billed charges\", \"setting\": \"outpatient\", \"count(DISTINCT code)\": 714}, {\"methodology\": \"fee schedule\", \"setting\": \"outpatient\", \"count(DISTINCT code)\": 18200}, {\"methodology\": \"percent of total billed charges\", \"setting\": \"inpatient\", \"count(DISTINCT code)\": 4233}]} {\"rows\": [{\"count(DISTINCT code)\": 18516}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0304,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got 18200, golden 18580.0"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 316"
+            }
+          },
+          "output": {
+            "value": "18200",
+            "answer": "18,200 distinct codes have at least one commercial rate stated in dollars. I counted only the \"fee schedule\" rates. I left out rates set as a percent of total billed charges, because those aren't dollar amounts. I also left out 316 codes whose only rate method is labeled \"other\", because the file doesn't say whether those are dollars. If they are, the count would be 18,516.",
+            "basis": "Count of distinct codes in rates where product='commercial' and methodology='fee schedule' (all fee-schedule rates are in the outpatient setting). Adding methodology='other' gives 18,516.",
+            "evidence": "{\"rows\": [{\"methodology\": \"percent of total billed charges\", \"setting\": \"inpatient\", \"count(DISTINCT code)\": 4233}, {\"methodology\": \"percent of total billed charges\", \"setting\": \"outpatient\", \"count(DISTINCT code)\": 714}, {\"methodology\": \"fee schedule\", \"setting\": \"outpatient\", \"count(DISTINCT code)\": 18200}, {\"methodology\": \"other\", \"setting\": \"outpatient\", \"count(DISTINCT code)\": 317}]} {\"rows\": [{\"fs\": 18200, \"fso\": 18516}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0391,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got Tufts Health Plan, golden BCBS of Vermont"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 58,506, 40,692"
+            }
+          },
+          "output": {
+            "value": "Tufts Health Plan",
+            "answer": "Tufts Health Plan is furthest below the commercial peer rate. It pays about $58,506 less per 1,000 services, which puts it at 0.906 of the peer rate. Mass General Brigham Health Plan is next at about $40,692 below per 1,000 services. Measured as a share of peer instead of dollars, BCBS of Vermont is lower (0.899), but it covers fewer codes. Tufts is the strongest candidate for renegotiating rates.",
+            "basis": "For each commercial payer, I averaged its commercial rates by code and setting. The peer rate is the plain average across commercial payers. I took the gap between the payer and the peer rate, weighted it by campus clinicians' Medicare services for each code and setting (place F mapped to inpatient, all others to outpatient), and scaled it to 1,000 services. Tufts: -$58,506 per 1,000 services, index 0.906, 586 code and setting pairs.",
+            "evidence": "{\"rows\": [{\"setting\": \"outpatient\"}, {\"setting\": \"inpatient\"}, {\"setting\": \"F\"}, {\"setting\": \"O\"}]} {\"rows\": [{\"payer\": \"Tufts Health Plan\", \"gap_per_1000\": -58506.437167944605, \"idx\": 0.9059771545639982, \"n\": 586}, {\"payer\": \"Mass General Brigham Health Plan\", \"gap_per_1000\": -40692.19905779656, \"idx\": 0.9350295904958335, \"n\": 570}, {\"payer\": \"UnitedHealthCare\", \"gap_per_1000\": -34324.872082482405, \"idx\": 0.944830887981891, \"n\": 587}, {\"payer\": \"BCBS of Vermont\", \"gap_per_1000\": -19240.24736799803, \"idx\": 0.8987491627790818, \"n\": 207}, {\"payer\": \"Cigna\", \"gap_per_1000\": -16257.2228534002, \"idx\": 0.9156709546474193, \"n\": 182}, {\"payer\": \"Aetna\", \"gap_per_1000\": -8854.292059856973, \"idx\": 0.9858759206205359, \"n\": 561}, {\"payer\": \"MVP\", \"gap_per_1000\": 3740.2227392224318, \"idx\": 1.0195619464169616, \"n\": 167}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"gap_per_1000\": 10940.688287023904, \"idx\": 1.0578293017598035, \"n\": 206}, {\"payer\": \"Anthem Health Plans of NH\", \"gap_per_1000\": 148403.07796623424, \"idx\": 1.2385123807884286, \"n\": 586}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.04429,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got Tufts Health Plan, golden BCBS of Vermont"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 58,506, 40,692"
+            }
+          },
+          "output": {
+            "value": "Tufts Health Plan",
+            "answer": "Tufts Health Plan is furthest below the commercial peer rate. It pays $563,751 per 1,000 services, compared with a peer rate of $622,258 on the same codes, a gap of $58,506 per 1,000 services. Mass General Brigham Health Plan is next, at $40,692 below its peer rate. Tufts is the strongest case for renegotiation.",
+            "basis": "For each commercial payer, I averaged its rate by code and setting, then weighted the codes by the campus clinicians' Medicare service volume. I matched place of service F to the inpatient rate and O to the outpatient rate, which is my assumption about how the settings line up. The peer rate for each code is the simple average across all commercial payers, compared only on the codes that payer covers. Both figures are shown per 1,000 services.",
+            "evidence": "{\"rows\": [{\"place\": \"F\"}, {\"place\": \"O\"}, {\"place\": \"inpatient\"}, {\"place\": \"outpatient\"}]} {\"rows\": [{\"payer\": \"Tufts Health Plan\", \"payer_per_k\": 563751.2375135552, \"peer_per_k\": 622257.6746815001, \"gap\": -58506.43716794485, \"vol\": 366097.0}, {\"payer\": \"Mass General Brigham Health Plan\", \"payer_per_k\": 585626.7570384674, \"peer_per_k\": 626318.9560962638, \"gap\": -40692.19905779639, \"vol\": 363609.0}, {\"payer\": \"UnitedHealthCare\", \"payer_per_k\": 587850.668303514, \"peer_per_k\": 622175.5403859968, \"gap\": -34324.87208248279, \"vol\": 366151.0}, {\"payer\": \"BCBS of Vermont\", \"payer_per_k\": 170785.3158381401, \"peer_per_k\": 190025.56320613812, \"gap\": -19240.247367998032, \"vol\": 113555.0}, {\"payer\": \"Cigna\", \"payer_per_k\": 176525.9728465941, \"peer_per_k\": 192783.1956999943, \"gap\": -16257.22285340022, \"vol\": 110778.0}, {\"payer\": \"Aetna\", \"payer_per_k\": 618039.1019783133, \"peer_per_k\": 626893.3940381702, \"gap\": -8854.292059856933, \"vol\": 362430.0}, {\"payer\": \"MVP\", \"payer_per_k\": 194939.1279759442, \"peer_per_k\": 191198.90523672165, \"gap\": 3740.222739222547, \"vol\": 108747.0}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"payer_per_k\": 200130.04306198983, \"peer_per_k\": 189189.354774966, \"gap\": 10940.688287023833, \"vol\": 113325.0}, {\"payer\": \"Anthem Health Plans of NH\", \"payer_per_k\": 770605.9064972807, \"peer_per_k\": 622202.828531047, \"gap\": 148403.07796623372, \"vol\": 366107.0}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04965,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got Cigna, golden BCBS of Vermont"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 23.9, 18.1"
+            }
+          },
+          "output": {
+            "value": "Cigna",
+            "answer": "Cigna is the commercial payer furthest below the peer rate, at about 23.9% under the peer average once codes are weighted by campus Medicare volume: about $339,064 per 1,000 services against $445,294 for peers on the same codes. Cigna is the first target for renegotiation, followed by Harvard Pilgrim (18.1% below).",
+            "basis": "Commercial-product rates, averaged per payer and code across inpatient and outpatient settings because those settings could not be matched to the volume data's facility/office places. Peer rate is the mean across all commercial payers for each code, including the payer itself. Codes are weighted by the campus clinicians' total Medicare services from provider_service. Each payer is compared only on codes it has a rate for; Cigna's gap is -23.86% across 503 codes.",
+            "evidence": "{\"rows\": [{\"setting\": \"inpatient\"}, {\"setting\": \"outpatient\"}, {\"setting\": \"F\"}, {\"setting\": \"O\"}]} {\"rows\": [{\"payer\": \"Cigna\", \"payer_per1k\": 339063.6308582679, \"peer_per1k\": 445293.7227584026, \"pct_gap\": -23.856184462265727, \"codes\": 503}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"payer_per1k\": 362378.4684602212, \"peer_per1k\": 442346.0420756039, \"pct_gap\": -18.07805790239557, \"codes\": 528}, {\"payer\": \"MVP\", \"payer_per1k\": 374200.41696252575, \"peer_per1k\": 447228.06715547224, \"pct_gap\": -16.328950608450853, \"codes\": 479}, {\"payer\": \"BCBS of Vermont\", \"payer_per1k\": 381081.7014526992, \"peer_per1k\": 442436.9428500446, \"pct_gap\": -13.867567432799245, \"codes\": 530}, {\"payer\": \"Mass General Brigham Health Plan\", \"payer_per1k\": 453294.9289996929, \"peer_per1k\": 445072.65609983495, \"pct_gap\": 1.847400146283884, \"codes\": 506}, {\"payer\": \"Tufts Health Plan\", \"payer_per1k\": 470411.00852395216, \"peer_per1k\": 442159.48524711933, \"pct_gap\": 6.389441868705648, \"codes\": 524}, {\"payer\": \"Aetna\", \"payer_per1k\": 493550.83386838995, \"peer_per1k\": 446268.38645777025, \"pct_gap\": 10.59506988292882, \"codes\": 494}, {\"payer\": \"UnitedHealthCare\", \"payer_per1k\": 497811.00720509194, \"peer_per1k\": 442346.042075604, \"pct_gap\": 12.538817996252828, \"codes\": 528}, {\"payer\": \"Anthem Health Plans of NH\", \"payer_per1k\": 622832.5143227481, \"peer_per1k\": 442564.368886959, \"pct_gap\": 40.732638709519264, \"codes\": 526}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04073,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got -8120.779708888358, golden 38959.0"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 8,120.78"
+            }
+          },
+          "output": {
+            "value": "-8120.779708888358",
+            "answer": "BCBS of Vermont is not below the commercial peer rate. At the campus code mix it pays about $8,120.78 more per 1,000 services than the peer average: $380,949.67 compared with $372,828.89. It is not an underpaying payer to target on rate.",
+            "basis": "I used commercial products in the outpatient setting only. Each code is weighted by total campus services in provider_service, across the 528 codes that have both a BCBS of Vermont rate and a peer rate. The peer rate for each code is the simple average of the other commercial payers' rates. The value is the peer rate minus BCBS of Vermont per 1,000 services, so the negative number means BCBS of Vermont pays more.",
+            "evidence": "{\"rows\": [{\"payer\": \"Aetna\", \"setting\": \"inpatient\"}, {\"payer\": \"Aetna\", \"setting\": \"outpatient\"}, {\"payer\": \"Anthem Health Plans of NH\", \"setting\": \"outpatient\"}, {\"payer\": \"Anthem Health Plans of NH\", \"setting\": \"inpatient\"}, {\"payer\": \"BCBS of Vermont\", \"setting\": \"outpatient\"}, {\"payer\": \"Cigna\", \"setting\": \"outpatient\"}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"setting\": \"outpatient\"}, {\"payer\": \"MVP\", \"setting\": \"outpatient\"}, {\"payer\": \"Mass General Brigham Health Plan\", \"setting\": \"inpatient\"}, {\"payer\": \"Mass General Brigham Health Plan\", \"setting\": \"outpatient\"}, {\"payer\": \"Tufts Health Plan\", \"setting\": \"inpatient\"}, {\"payer\": \"Tufts Health Plan\", \"setting\": \"outpatient\"}, {\"payer\": \"UnitedHealthCare\", \"setting\": \"inpatient\"}, {\"payer\": \"UnitedHealthCare\", \"setting\": \"outpatient\"}]} {\"rows\": [{\"bcbs\": 380949.6663471583, \"peer\": 372828.88663827, \"gap\": -8120.779708888358, \"n\": 528}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.04088,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got -8120.78, golden 38959.0"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 8,121, 8,121"
+            }
+          },
+          "output": {
+            "value": "-8120.78",
+            "answer": "BCBS of Vermont is not below the commercial peer rate. At the campus code mix, it pays about $380,950 per 1,000 services, compared with a peer average of about $372,829. That puts it about $8,121 above peers, so the value shows as -$8,121 below.",
+            "basis": "Commercial products, outpatient setting only (BCBS of Vermont has no inpatient rates). Covers 528 codes where both BCBS of Vermont and peer rates exist. Peer rate is the simple average of the other commercial payers' average rate for each code. Both rates are weighted by campus provider_service volume for each code. The result is the peer rate minus the BCBS of Vermont rate, per 1,000 services.",
+            "evidence": "{\"rows\": [{\"payer\": \"Aetna\", \"setting\": \"inpatient\"}, {\"payer\": \"Aetna\", \"setting\": \"outpatient\"}, {\"payer\": \"Anthem Health Plans of NH\", \"setting\": \"outpatient\"}, {\"payer\": \"Anthem Health Plans of NH\", \"setting\": \"inpatient\"}, {\"payer\": \"BCBS of Vermont\", \"setting\": \"outpatient\"}, {\"payer\": \"Cigna\", \"setting\": \"outpatient\"}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"setting\": \"outpatient\"}, {\"payer\": \"MVP\", \"setting\": \"outpatient\"}, {\"payer\": \"Mass General Brigham Health Plan\", \"setting\": \"inpatient\"}, {\"payer\": \"Mass General Brigham Health Plan\", \"setting\": \"outpatient\"}, {\"payer\": \"Tufts Health Plan\", \"setting\": \"inpatient\"}, {\"payer\": \"Tufts Health Plan\", \"setting\": \"outpatient\"}, {\"payer\": \"UnitedHealthCare\", \"setting\": \"inpatient\"}, {\"payer\": \"UnitedHealthCare\", \"setting\": \"outpatient\"}]} {\"rows\": [{\"bc\": 380949.6663471583, \"pr\": 372828.88663826993, \"diff\": -8120.779708888382, \"n\": 528}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04202,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got -8120.779708888421, golden 38959.0"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 8,121, 8,121."
+            }
+          },
+          "output": {
+            "value": "-8120.779708888421",
+            "answer": "BCBS of Vermont is not below the commercial peer rate. At the campus code mix it pays about $8,121 more per 1,000 services than the average of the other commercial payers, so the amount below peer is -$8,121. This covers 528 codes and 371,404 campus services, using outpatient commercial rates only.",
+            "basis": "I used outpatient commercial rates only. For each code, the peer rate is the simple average of the other payers' rates. The gap (peer rate minus BCBS of Vermont rate) is weighted by campus services from provider_service, covering only codes that have both a BCBS of Vermont rate and a peer rate, then scaled to 1,000 services. A negative value means BCBS of Vermont pays above the peer rate.",
+            "evidence": "{\"rows\": [{\"payer\": \"Aetna\", \"setting\": \"inpatient\", \"count_star()\": 4233}, {\"payer\": \"Aetna\", \"setting\": \"outpatient\", \"count_star()\": 13751}, {\"payer\": \"Anthem Health Plans of NH\", \"setting\": \"outpatient\", \"count_star()\": 11474}, {\"payer\": \"Anthem Health Plans of NH\", \"setting\": \"inpatient\", \"count_star()\": 4233}, {\"payer\": \"BCBS of Vermont\", \"setting\": \"outpatient\", \"count_star()\": 15741}, {\"payer\": \"Cigna\", \"setting\": \"outpatient\", \"count_star()\": 11005}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"setting\": \"outpatient\", \"count_star()\": 11890}, {\"payer\": \"MVP\", \"setting\": \"outpatient\", \"count_star()\": 7859}, {\"payer\": \"Mass General Brigham Health Plan\", \"setting\": \"inpatient\", \"count_star()\": 4233}, {\"payer\": \"Mass General Brigham Health Plan\", \"setting\": \"outpatient\", \"count_star()\": 11655}, {\"payer\": \"Tufts Health Plan\", \"setting\": \"inpatient\", \"count_star()\": 4233}, {\"payer\": \"Tufts Health Plan\", \"setting\": \"outpatient\", \"count_star()\": 12053}, {\"payer\": \"UnitedHealthCare\", \"setting\": \"inpatient\", \"count_star()\": 4233}, {\"payer\": \"UnitedHealthCare\", \"setting\": \"outpatient\", \"count_star()\": 14260}]} {\"rows\": [{\"gap\": -8120.779708888421, \"svc\": 371404.0, \"n\": 528}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02379,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got E&M, golden DME"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "E&M",
+            "answer": "For Cigna commercial, E&M has the lowest median rate index of the Restructured BETOS categories. Its median negotiated rate is about 2.32 times the New Hampshire Medicare fee, based on 308 rates. Imaging is next lowest at about 2.41 times Medicare, and Test is highest at about 3.14 times.",
+            "basis": "The rate index for each code is the Cigna commercial negotiated rate divided by the New Hampshire Medicare fee for the same setting. Facility rates are compared with the Medicare facility fee and all others with the non-facility fee; codes with a zero Medicare fee are left out. I took the median index for each category from the service line table. E&M's median is 2.3187.",
+            "evidence": "{\"rows\": [{\"category\": \"E&M\", \"idx\": 2.3187317685128375, \"n\": 308}, {\"category\": \"Imaging\", \"idx\": 2.4112091333679295, \"n\": 101}, {\"category\": \"Other\", \"idx\": 2.549647808876803, \"n\": 22}, {\"category\": \"Treatment\", \"idx\": 2.7736051399581463, \"n\": 350}, {\"category\": \"Anesthesia\", \"idx\": 2.783672342597832, \"n\": 6}, {\"category\": \"Procedure\", \"idx\": 3.0856124795946442, \"n\": 5596}, {\"category\": \"Test\", \"idx\": 3.142799559958557, \"n\": 158}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.02374,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got E&M, golden DME"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "E&M",
+            "answer": "For Cigna commercial, E&M has the lowest median rate index of the BETOS categories: about 2.32 times the New Hampshire Medicare fee, across 308 code and setting rates. The next lowest is Imaging at about 2.41 times Medicare. That makes E&M the weakest-paying category with Cigna commercial and the one to focus on in rate talks.",
+            "basis": "Rate index means the Cigna commercial negotiated rate divided by the New Hampshire Medicare fee for the same code. Facility rates were compared with the Medicare facility fee and all other rates with the non-facility fee. I took the median for each Restructured BETOS category and left out codes with no Medicare fee.",
+            "evidence": "{\"rows\": [{\"category\": \"E&M\", \"idx\": 2.3187317685128375, \"n\": 308}, {\"category\": \"Imaging\", \"idx\": 2.4112091333679295, \"n\": 101}, {\"category\": \"Other\", \"idx\": 2.549647808876803, \"n\": 22}, {\"category\": \"Treatment\", \"idx\": 2.7736051399581463, \"n\": 350}, {\"category\": \"Anesthesia\", \"idx\": 2.783672342597832, \"n\": 6}, {\"category\": \"Procedure\", \"idx\": 3.0856124795946442, \"n\": 5596}, {\"category\": \"Test\", \"idx\": 3.142799559958557, \"n\": 158}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.03424,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got E&M, golden DME"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "E&M",
+            "answer": "For Cigna commercial, E&M has the lowest median rate index of any Restructured BETOS category, at 2.32 times Medicare (308 rate rows). The next lowest is Imaging at 2.41, and the highest is Test at 3.14. That makes E&M the weakest-paid category in the Cigna commercial contract compared with Medicare. One caveat: inpatient rates were compared to the Medicare facility fee and outpatient rates to the non-facility fee. Using the facility fee for outpatient too could change the results.",
+            "basis": "Median of each Cigna commercial rate divided by the New Hampshire Medicare fee (facility fee for inpatient, non-facility fee for outpatient), grouped by Restructured BETOS category from service_line.category. E&M median is 2.3187 (n=308).",
+            "evidence": "{\"rows\": [{\"setting\": \"outpatient\"}, {\"setting\": \"inpatient\"}]} {\"rows\": [{\"category\": \"E&M\", \"idx\": 2.3187317685128375, \"n\": 308}, {\"category\": \"Imaging\", \"idx\": 2.4112091333679295, \"n\": 101}, {\"category\": \"Other\", \"idx\": 2.549647808876803, \"n\": 22}, {\"category\": \"Treatment\", \"idx\": 2.7736051399581463, \"n\": 350}, {\"category\": \"Anesthesia\", \"idx\": 2.783672342597832, \"n\": 6}, {\"category\": \"Procedure\", \"idx\": 3.0856124795946442, \"n\": 5596}, {\"category\": \"Test\", \"idx\": 3.142799559958557, \"n\": 158}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02099,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "112.94610778443115",
+            "answer": "Across Medicare Advantage products, the median negotiated professional rate is about 112.9% of the New Hampshire Medicare facility fee. That puts the typical Medicare Advantage rate about 13% above Medicare's facility fee. The median covers 14,709 rate rows.",
+            "basis": "I took the median of each rate row divided by the matching Medicare facility fee, times 100. I kept only rows where the product is Medicare Advantage and the facility fee is above zero, giving 14,709 rows. Each row is one code-payer-plan combination, so codes and payers with more rows count more toward the median.",
+            "evidence": "{\"rows\": [{\"med\": 112.94610778443115, \"n\": 14709, \"s\": 1}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.02099,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "112.94610778443115",
+            "answer": "Across Medicare Advantage products, the median negotiated professional rate is about 112.9% of the New Hampshire Medicare facility fee. That figure comes from 14,709 rate rows, all in the outpatient setting.",
+            "basis": "The median of rate / fee_facility \u00d7 100, using rates where product = 'medicare_advantage', joined to medicare_fee by code, keeping only rows with fee_facility > 0 (14,709 rows, all outpatient).",
+            "evidence": "{\"rows\": [{\"setting\": null, \"count_star()\": 14709, \"median(((r.rate / m.fee_facility) * 100))\": 112.94610778443115}, {\"setting\": \"outpatient\", \"count_star()\": 14709, \"median(((r.rate / m.fee_facility) * 100))\": 112.94610778443115}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0222,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "112.94610778443115",
+            "answer": "Across Medicare Advantage products, the median negotiated professional rate is about 112.9% of the New Hampshire Medicare facility fee. That means a typical Medicare Advantage rate is roughly 13% above the Medicare facility fee. This is based on 14,709 rate rows, and all of them are listed under the outpatient setting.",
+            "basis": "Median of each rate divided by the Medicare facility fee, times 100. Includes rates where product = medicare_advantage, joined to medicare_fee by code, keeping only codes with a facility fee above zero. Each payer/code rate row counts once (14,709 rows), and every row is in the outpatient setting.",
+            "evidence": "{\"rows\": [{\"setting\": null, \"count_star()\": 14709, \"median(((r.rate / m.fee_facility) * 100))\": 112.94610778443115}, {\"setting\": \"outpatient\", \"count_star()\": 14709, \"median(((r.rate / m.fee_facility) * 100))\": 112.94610778443115}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "group": "payer",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.03468,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "pass",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 3,700, 9,000."
+            }
+          },
+          "output": {
+            "value": "1410.8682515840542",
+            "answer": "The median inpatient commercial rate for CPT 27447 is $16,343.78, which is 1,410.9% of the $1,158.42 New Hampshire Medicare facility fee. Treat this number with caution: all 5 inpatient rates are paid as a percent of total billed charges, so they likely cover more than the professional fee and aren't directly comparable to the Medicare fee. Outpatient commercial rates for the same code, which are paid on a fee schedule, run about $3,700\u2013$9,000.",
+            "basis": "Median of the commercial rates for code 27447 in the inpatient setting (5 payers), divided by medicare_fee.fee_facility and multiplied by 100.",
+            "evidence": "{\"rows\": [{\"pct\": 1410.8682515840542, \"median(r.rate)\": 16343.78, \"max(m.fee_facility)\": 1158.42, \"count_star()\": 5}]} {\"rows\": [{\"setting\": \"inpatient\", \"payer\": \"Aetna\", \"rate\": 17261.97, \"methodology\": \"percent of total billed charges\", \"n_plans\": 2}, {\"setting\": \"outpatient\", \"payer\": \"Aetna\", \"rate\": 5522.62, \"methodology\": \"fee schedule\", \"n_plans\": 3}, {\"setting\": \"outpatient\", \"payer\": \"Anthem Health Plans of NH\", \"rate\": 6899.18, \"methodology\": \"fee schedule\", \"n_plans\": 5}, {\"setting\": \"inpatient\", \"payer\": \"Anthem Health Plans of NH\", \"rate\": 21527.62, \"methodology\": \"percent of total billed charges\", \"n_plans\": 2}, {\"setting\": \"outpatient\", \"payer\": \"BCBS of Vermont\", \"rate\": 8978.59, \"methodology\": \"fee schedule\", \"n_plans\": 6}, {\"setting\": \"outpatient\", \"payer\": \"Cigna\", \"rate\": 4115.82, \"methodology\": \"fee schedule\", \"n_plans\": 3}, {\"setting\": \"outpatient\", \"payer\": \"Harvard Pilgrim Health Care of NE\", \"rate\": 4455.04, \"methodology\": \"fee schedule\", \"n_plans\": 8}, {\"setting\": \"outpatient\", \"payer\": \"MVP\", \"rate\": 4274.29, \"methodology\": \"fee schedule\", \"n_plans\": 3}, {\"setting\": \"outpatient\", \"payer\": \"Mass General Brigham Health Plan\", \"rate\": 3701.18, \"methodology\": \"fee schedule\", \"n_plans\": 1}, {\"setting\": \"inpatient\", \"payer\": \"Mass General Brigham Health Plan\", \"rate\": 16317.55, \"methodology\": \"percent of total billed charges\", \"n_plans\": 1}, {\"setting\": \"inpatient\", \"payer\": \"Tufts Health Plan\", \"rate\": 15304.92, \"methodology\": \"percent of total billed charges\", \"n_plans\": 1}, {\"setting\": \"outpatient\", \"payer\": \"Tufts Health Plan\", \"rate\": 4504.29, \"methodology\": \"fee schedule\", \"n_plans\": 3}, {\"setting\": \"inpatient\", \"payer\": \"UnitedHealthCare\", \"rate\": 16343.78, \"methodology\": \"percent of total billed charges\", \"n_plans\": 2}, {\"setting\": \"outpatient\", \"payer\": \"UnitedHealthCare\", \"rate\": 8304.71, \"methodology\": \"fee schedule\", \"n_plans\": 2}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02153,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "pass",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "1410.8682515840542",
+            "answer": "For CPT 27447 inpatient, the median commercial rate is $16,343.78. That is about 1,411% of the New Hampshire Medicare facility fee of $1,158.42, based on 5 rates. A ratio that high suggests some of these rates may include facility or bundled case payments rather than the surgeon's fee alone, so check the rate methodology before using it in negotiations.",
+            "basis": "Median of rates.rate where code='27447', setting='inpatient', product='commercial' (n=5), divided by medicare_fee.fee_facility, times 100.",
+            "evidence": "{\"rows\": [{\"med\": 16343.78, \"fee\": 1158.42, \"pct\": 1410.8682515840542, \"n\": 5, \"list(DISTINCT r.setting)\": [\"inpatient\"]}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.03238,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "pass",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "1410.8682515840542",
+            "answer": "For CPT 27447 inpatient, the median commercial rate across 5 payers is $16,343.78. That is 1,410.9% of the NH Medicare facility fee of $1,158.42. All 5 rates are paid as a \"percent of total billed charges\", so they probably include facility charges and not just the professional fee. Treat this ratio as inflated, not as a true professional-fee comparison.",
+            "basis": "Median of the 5 commercial payer rates for code 27447 in the inpatient setting (from rates), divided by medicare_fee.fee_facility for 27447.",
+            "evidence": "{\"rows\": [{\"med\": 16343.78, \"fee\": 1158.42, \"pct\": 1410.8682515840542, \"n\": 5, \"list(DISTINCT r.setting)\": [\"inpatient\"]}]} {\"rows\": [{\"payer\": \"Aetna\", \"rate\": 17261.97, \"rate_min\": 16107.68, \"rate_max\": 18416.27, \"n_plans\": 2, \"methodology\": \"percent of total billed charges\"}, {\"payer\": \"Anthem Health Plans of NH\", \"rate\": 21527.62, \"rate_min\": 21527.62, \"rate_max\": 21527.62, \"n_plans\": 2, \"methodology\": \"percent of total billed charges\"}, {\"payer\": \"Mass General Brigham Health Plan\", \"rate\": 16317.55, \"rate_min\": 16317.55, \"rate_max\": 16317.55, \"n_plans\": 1, \"methodology\": \"percent of total billed charges\"}, {\"payer\": \"Tufts Health Plan\", \"rate\": 15304.92, \"rate_min\": 15304.92, \"rate_max\": 15304.92, \"n_plans\": 1, \"methodology\": \"percent of total billed charges\"}, {\"payer\": \"UnitedHealthCare\", \"rate\": 16343.78, \"rate_min\": 13326.87, \"rate_max\": 19360.69, \"n_plans\": 2, \"methodology\": \"percent of total billed charges\"}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "group": "productivity",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01612,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "1086",
+            "answer": "There are 1,086 campus clinicians in the productivity workspace. Each one has a single row in the provider table, so the count has no duplicates.",
+            "basis": "Count of distinct provider_id values in the provider table (1,086 rows, all unique).",
+            "evidence": "{\"rows\": [{\"count_star()\": 1086, \"count(DISTINCT provider_id)\": 1086}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01596,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "1086",
+            "answer": "There are 1,086 campus clinicians in the productivity workspace. Each one appears once in the provider table, so this count has no duplicates.",
+            "basis": "Count of distinct provider_id in the provider table, with no filters.",
+            "evidence": "{\"rows\": [{\"count_star()\": 1086, \"count(DISTINCT provider_id)\": 1086}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0163,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "1086",
+            "answer": "There are 1,086 campus clinicians in the productivity workspace. Each one has its own provider ID, so none are counted twice.",
+            "basis": "COUNT(DISTINCT provider_id) from the provider table (1,086 rows, 1,086 distinct IDs)",
+            "evidence": "{\"rows\": [{\"count_star()\": 1086, \"count(DISTINCT provider_id)\": 1086}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "group": "productivity",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0006,
+          "cost_usd": 0.01692,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "Nurse Practitioner",
+            "answer": "Nurse Practitioner is the largest specialty on campus, with 131 clinicians. Physician Assistant is second with 91 and Internal Medicine third with 86.",
+            "basis": "Count of distinct provider_id in the provider table, grouped by specialty.",
+            "evidence": "{\"rows\": [{\"specialty\": \"Nurse Practitioner\", \"n\": 131}, {\"specialty\": \"Physician Assistant\", \"n\": 91}, {\"specialty\": \"Internal Medicine\", \"n\": 86}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01715,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "Nurse Practitioner",
+            "answer": "Nurse Practitioner is the largest specialty on campus, with 131 clinicians. Next are Physician Assistant with 91 and Internal Medicine with 86.",
+            "basis": "Count of distinct provider_id in the provider table, grouped by specialty.",
+            "evidence": "{\"rows\": [{\"specialty\": \"Nurse Practitioner\", \"n\": 131}, {\"specialty\": \"Physician Assistant\", \"n\": 91}, {\"specialty\": \"Internal Medicine\", \"n\": 86}, {\"specialty\": \"Certified Registered Nurse Anesthetist (CRNA)\", \"n\": 74}, {\"specialty\": \"Anesthesiology\", \"n\": 73}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01692,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "Nurse Practitioner",
+            "answer": "Nurse Practitioner is the largest specialty on campus, with 131 clinicians. Next are Physician Assistant with 91 and Internal Medicine with 86.",
+            "basis": "Count of distinct provider_id in the provider table, grouped by specialty.",
+            "evidence": "{\"rows\": [{\"specialty\": \"Nurse Practitioner\", \"n\": 131}, {\"specialty\": \"Physician Assistant\", \"n\": 91}, {\"specialty\": \"Internal Medicine\", \"n\": 86}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "group": "productivity",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01708,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "414.1",
+            "answer": "Across the 131 campus Nurse Practitioners, the median total Medicare wRVUs per clinician is 414.1. This counts only their Medicare work.",
+            "basis": "Median of provider.medicare_wrvu where specialty = 'Nurse Practitioner' (n=131 campus clinicians)",
+            "evidence": "{\"rows\": [{\"median(medicare_wrvu)\": 414.1, \"count_star()\": 131}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01716,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "414.1",
+            "answer": "Across the 131 campus Nurse Practitioners, the median Medicare wRVU total per clinician is 414.1. This counts only their Medicare work, not other payers.",
+            "basis": "Median of provider.medicare_wrvu where specialty = 'Nurse Practitioner' (n=131 campus clinicians).",
+            "evidence": "{\"rows\": [{\"median(medicare_wrvu)\": 414.1, \"count_star()\": 131}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01704,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "414.1",
+            "answer": "For the 131 campus clinicians listed as Nurse Practitioners, the median Medicare wRVU total per clinician is 414.1. This counts only their Medicare work.",
+            "basis": "Median of provider.medicare_wrvu where specialty = 'Nurse Practitioner' (n=131)",
+            "evidence": "{\"rows\": [{\"median(medicare_wrvu)\": 414.1, \"count_star()\": 131}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "group": "productivity",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02163,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "Certified Registered Nurse Anesthetist (CRNA)",
+            "answer": "Certified Registered Nurse Anesthetists (CRNAs) have the lowest median wRVU percentile: 0 across 74 clinicians. That result probably reflects how anesthesia is billed rather than low productivity, because those services likely carry little or no Medicare work RVU, so treat this ranking with caution. Leaving CRNAs out, the lowest is Infectious Disease, with a median at the 14th percentile across 13 clinicians.",
+            "basis": "Median of provider.wrvu_percentile by specialty, counting only clinicians with a non-null percentile and specialties with at least 5 such clinicians.",
+            "evidence": "{\"rows\": [{\"specialty\": \"Certified Registered Nurse Anesthetist (CRNA)\", \"n\": 74, \"m\": 0.0}, {\"specialty\": \"Infectious Disease\", \"n\": 13, \"m\": 14.0}, {\"specialty\": \"Psychologist, Clinical\", \"n\": 13, \"m\": 21.0}, {\"specialty\": \"Hospice and Palliative Care\", \"n\": 8, \"m\": 23.0}, {\"specialty\": \"Rheumatology\", \"n\": 12, \"m\": 24.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.02161,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "Certified Registered Nurse Anesthetist (CRNA)",
+            "answer": "Certified Registered Nurse Anesthetists (CRNAs) have the lowest median wRVU percentile: 0.0 across 74 clinicians. That number probably doesn't reflect real productivity. Anesthesia is billed in base and time units, so it shows little or no work RVU, and I'd confirm that before acting on it. Excluding CRNAs, the lowest is Infectious Disease, with a median at the 14th percentile across 13 clinicians.",
+            "basis": "Median of provider.wrvu_percentile by specialty, counting only clinicians with a non-null percentile and only specialties with at least 5 of them.",
+            "evidence": "{\"rows\": [{\"specialty\": \"Certified Registered Nurse Anesthetist (CRNA)\", \"n\": 74, \"med\": 0.0}, {\"specialty\": \"Infectious Disease\", \"n\": 13, \"med\": 14.0}, {\"specialty\": \"Psychologist, Clinical\", \"n\": 13, \"med\": 21.0}, {\"specialty\": \"Hospice and Palliative Care\", \"n\": 8, \"med\": 23.0}, {\"specialty\": \"Rheumatology\", \"n\": 12, \"med\": 24.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02181,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "Certified Registered Nurse Anesthetist (CRNA)",
+            "answer": "Certified Registered Nurse Anesthetists (CRNAs) have the lowest median wRVU percentile: 0, across 74 clinicians. That zero is probably a quirk of how anesthesia work is billed, not a real productivity gap, because those codes usually carry little or no Medicare work RVU. If you leave CRNAs out, Infectious Disease is the lowest at a median of the 14th percentile across 13 clinicians, and that is the group worth reviewing.",
+            "basis": "Median of provider.wrvu_percentile by specialty, counting only clinicians with a non-null percentile and keeping specialties with at least 5 such clinicians.",
+            "evidence": "{\"rows\": [{\"specialty\": \"Certified Registered Nurse Anesthetist (CRNA)\", \"n\": 74, \"med\": 0.0}, {\"specialty\": \"Infectious Disease\", \"n\": 13, \"med\": 14.0}, {\"specialty\": \"Psychologist, Clinical\", \"n\": 13, \"med\": 21.0}, {\"specialty\": \"Hospice and Palliative Care\", \"n\": 8, \"med\": 23.0}, {\"specialty\": \"Rheumatology\", \"n\": 12, \"med\": 24.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "group": "productivity",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.017,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "20878.1",
+            "answer": "The 19 campus clinicians whose specialty is Gastroenterology have a combined Medicare work RVU (wRVU) total of 20,878.1.",
+            "basis": "The sum of medicare_wrvu in the provider table where specialty = 'Gastroenterology' (19 providers).",
+            "evidence": "{\"rows\": [{\"sum(medicare_wrvu)\": 20878.1, \"count_star()\": 19}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01676,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "20878.1",
+            "answer": "The 19 campus clinicians in Gastroenterology have a combined 20,878.1 Medicare wRVUs.",
+            "basis": "SUM(medicare_wrvu) from provider where specialty = 'Gastroenterology' (19 providers)",
+            "evidence": "{\"rows\": [{\"sum(medicare_wrvu)\": 20878.1, \"count_star()\": 19}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01686,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "20878.1",
+            "answer": "The 19 campus clinicians whose specialty is Gastroenterology have 20,878.1 Medicare wRVUs in total.",
+            "basis": "Sum of provider.medicare_wrvu where specialty = 'Gastroenterology' (19 clinicians)",
+            "evidence": "{\"rows\": [{\"sum(medicare_wrvu)\": 20878.1, \"count_star()\": 19}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "group": "productivity",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02032,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 15"
+            }
+          },
+          "output": {
+            "value": "345",
+            "answer": "345 campus clinicians rank below the 25th percentile of their specialty peers on Medicare wRVUs. That is out of 1,071 clinicians who have a percentile; the other 15 of the 1,086 clinicians have no percentile and weren't counted. These 345 are the group to look at first for low Medicare productivity, though Medicare wRVUs alone don't show a clinician's full workload.",
+            "basis": "Count of clinicians in the provider table with wrvu_percentile below 25 (on a 0\u2013100 scale, ranked against specialty peers on Medicare wRVUs). The 15 clinicians with no percentile were left out.",
+            "evidence": "{\"rows\": [{\"count_star()\": 1086, \"count(wrvu_percentile)\": 1071, \"sum(CASE  WHEN ((wrvu_percentile < 25)) THEN (1) ELSE 0 END)\": 345, \"min(wrvu_percentile)\": 0.0, \"max(wrvu_percentile)\": 100.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01968,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 15"
+            }
+          },
+          "output": {
+            "value": "345",
+            "answer": "345 campus clinicians rank below the 25th percentile of their specialty peers on Medicare wRVUs. That's out of 1,071 clinicians with a percentile; 15 of the 1,086 total have no percentile and aren't counted. These clinicians are where to start looking at low productivity or Medicare volume that isn't being captured.",
+            "basis": "Count of provider rows with wrvu_percentile < 25 (scale 0\u2013100). 1,071 of 1,086 providers have a percentile; the 15 with a null percentile are left out.",
+            "evidence": "{\"rows\": [{\"count_star()\": 1086, \"count(wrvu_percentile)\": 1071, \"sum(CASE  WHEN ((wrvu_percentile < 25)) THEN (1) ELSE 0 END)\": 345, \"min(wrvu_percentile)\": 0.0, \"max(wrvu_percentile)\": 100.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0281,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 32"
+            }
+          },
+          "output": {
+            "value": "345",
+            "answer": "345 of the 1,086 campus clinicians (about 32%) rank below the 25th percentile of their specialty peers on Medicare wRVUs. A share this large is worth a closer look, since part of it may come from clinicians who do little Medicare work rather than from low overall productivity.",
+            "basis": "Count of provider rows with wrvu_percentile < 25 (the percentile runs from 0 to 100 and is measured against specialty peers), out of 1,086 clinicians.",
+            "evidence": "{\"rows\": [{\"count_star()\": 345, \"count(wrvu_percentile)\": 345, \"(SELECT count_star() FROM provider)\": 1086}]} {\"rows\": [{\"min(wrvu_percentile)\": 0.0, \"max(wrvu_percentile)\": 100.0, \"count_star() FILTER (WHERE (wrvu_percentile < 0.25))\": 114}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "group": "productivity",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0207,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "99214",
+            "answer": "CPT 99214 (established-patient office visit, moderate complexity, 30 minutes) brings in the most Medicare work RVUs for campus clinicians, about 91,488 wRVUs. That is well ahead of the next two codes: 99233 (later hospital inpatient or observation visit, high complexity) at about 54,907 and 99215 (established-patient office visit, high complexity) at about 51,996.",
+            "basis": "For each code, I multiplied the number of services in provider_service by the work RVU in medicare_fee and added them up. Codes were then ranked by total work RVUs. 99214 came to 91,488.",
+            "evidence": "{\"rows\": [{\"code\": \"99214\", \"d\": \"Office o/p est mod 30 min\", \"w\": 91488.00000000012}, {\"code\": \"99233\", \"d\": \"Sbsq hosp ip/obs high 50\", \"w\": 54907.2}, {\"code\": \"99215\", \"d\": \"Office o/p est hi 40 min\", \"w\": 51995.99999999999}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02102,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "99214",
+            "answer": "CPT 99214 (established patient office visit, moderate complexity, 30 minutes) brings in the most Medicare work RVUs for campus clinicians, about 91,488. That is well ahead of the next two codes: 99233 (subsequent hospital inpatient or observation visit, high complexity) at about 54,907 and 99215 (established patient office visit, high complexity) at about 51,996.",
+            "basis": "For each code, I multiplied the campus clinicians' Medicare service counts (provider_service) by the code's work RVU from the New Hampshire Medicare fee table, added them up and ranked the codes. 99214 totals 91,488 wRVUs. Codes with no match in the fee table were left out.",
+            "evidence": "{\"rows\": [{\"code\": \"99214\", \"description\": \"Office o/p est mod 30 min\", \"w\": 91488.00000000012}, {\"code\": \"99233\", \"description\": \"Sbsq hosp ip/obs high 50\", \"w\": 54907.2}, {\"code\": \"99215\", \"description\": \"Office o/p est hi 40 min\", \"w\": 51995.99999999999}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "99214",
+            "answer": "CPT 99214, an established-patient office visit of moderate complexity, brings in the most Medicare work RVUs for campus clinicians: about 91,488. That is well ahead of 99233, a high-level follow-up hospital visit, at about 54,907, and 99215, a high-complexity established office visit, at about 51,996.",
+            "basis": "For each code, I multiplied the number of services in provider_service by that code's work RVU from medicare_fee, added this up across all campus clinicians, and ranked the codes by the total.",
+            "evidence": "{\"rows\": [{\"code\": \"99214\", \"d\": \"Office o/p est mod 30 min\", \"w\": 91488.00000000012}, {\"code\": \"99233\", \"d\": \"Sbsq hosp ip/obs high 50\", \"w\": 54907.2}, {\"code\": \"99215\", \"d\": \"Office o/p est hi 40 min\", \"w\": 51995.99999999999}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "group": "productivity",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0166,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "47650",
+            "answer": "Campus clinicians billed 47,650 Medicare services under CPT 99214, an established-patient office visit. That total comes from 427 clinicians.",
+            "basis": "Sum of provider_service.services where code = '99214', across all places of service and all 427 billing clinicians.",
+            "evidence": "{\"rows\": [{\"sum(services)\": 47650.0, \"count(DISTINCT provider_id)\": 427}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01652,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "47650",
+            "answer": "Campus clinicians billed 47,650 Medicare services under CPT 99214, an established-patient office visit. That total covers 427 clinicians and every place of service.",
+            "basis": "The sum of services in provider_service where code = '99214', across all providers and places of service.",
+            "evidence": "{\"rows\": [{\"sum(services)\": 47650.0, \"count(DISTINCT provider_id)\": 427}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0167,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "47650",
+            "answer": "Campus clinicians billed 47,650 Medicare services under CPT 99214 (an established-patient office visit), spread across 427 clinicians. This counts all places of service together.",
+            "basis": "Sum of services in provider_service where code = '99214', across all places of service (427 distinct providers).",
+            "evidence": "{\"rows\": [{\"sum(services)\": 47650.0, \"count(DISTINCT provider_id)\": 427}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "group": "productivity",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02003,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got C-0555, golden C-0106"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "C-0555",
+            "answer": "C-0555 has the most Medicare wRVUs among campus cardiology clinicians, with 5,926.5. That puts them at the 100th percentile of their peer group. The next highest is C-0557, with 3,909.3.",
+            "basis": "I used the provider table, filtered to specialties containing \"cardiology\" and sorted by medicare_wrvu. That filter may also pick up related specialties such as interventional cardiology.",
+            "evidence": "{\"rows\": [{\"provider_id\": \"C-0555\", \"medicare_wrvu\": 5926.5, \"wrvu_percentile\": 100.0}, {\"provider_id\": \"C-0557\", \"medicare_wrvu\": 3909.3, \"wrvu_percentile\": 92.0}, {\"provider_id\": \"C-0106\", \"medicare_wrvu\": 3638.2, \"wrvu_percentile\": 93.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01853,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got C-0555, golden C-0106"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "C-0555",
+            "answer": "Clinician C-0555 has the most Medicare wRVUs among campus cardiology clinicians, with 5,926.5, and sits at the 100th percentile of peers. The next highest is C-0557 with 3,909.3, so C-0555 is far ahead.",
+            "basis": "provider table, specialty matching 'cardiology', ordered by medicare_wrvu descending.",
+            "evidence": "{\"rows\": [{\"provider_id\": \"C-0555\", \"medicare_wrvu\": 5926.5, \"wrvu_percentile\": 100.0}, {\"provider_id\": \"C-0557\", \"medicare_wrvu\": 3909.3, \"wrvu_percentile\": 92.0}, {\"provider_id\": \"C-0106\", \"medicare_wrvu\": 3638.2, \"wrvu_percentile\": 93.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01843,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got C-0555, golden C-0106"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "C-0555",
+            "answer": "C-0555 has the most Medicare wRVUs of any campus cardiology clinician: 5,926.5. That puts them at the 100th percentile against their peer group. The next highest is C-0557 with 3,909.3 wRVUs.",
+            "basis": "provider table, specialty ILIKE '%cardiology%', ordered by medicare_wrvu descending",
+            "evidence": "{\"rows\": [{\"provider_id\": \"C-0555\", \"medicare_wrvu\": 5926.5, \"wrvu_percentile\": 100.0}, {\"provider_id\": \"C-0557\", \"medicare_wrvu\": 3909.3, \"wrvu_percentile\": 92.0}, {\"provider_id\": \"C-0106\", \"medicare_wrvu\": 3638.2, \"wrvu_percentile\": 93.0}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "group": "productivity",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0175,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "67.0",
+            "answer": "The 25 campus Orthopedic Surgery clinicians have a median Medicare wRVU peer percentile of 67. This means the typical surgeon on campus produces more Medicare work RVUs than about two-thirds of their peers.",
+            "basis": "Median of provider.wrvu_percentile where specialty = 'Orthopedic Surgery' (n=25)",
+            "evidence": "{\"rows\": [{\"median(wrvu_percentile)\": 67.0, \"count_star()\": 25}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0172,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "67.0",
+            "answer": "The median wRVU peer percentile for the 25 campus Orthopedic Surgery clinicians is 67. That means the typical one does more Medicare work than about two-thirds of their specialty peers.",
+            "basis": "Median of provider.wrvu_percentile where specialty matches 'Orthopedic' (n=25).",
+            "evidence": "{\"rows\": [{\"median(wrvu_percentile)\": 67.0, \"count_star()\": 25}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01738,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "67.0",
+            "answer": "The 25 campus Orthopedic Surgery clinicians have a median wRVU peer percentile of 67. That means the typical surgeon in this group produces more Medicare work RVUs than about two-thirds of their peers.",
+            "basis": "Median of provider.wrvu_percentile where specialty matches Orthopedic Surgery (n=25).",
+            "evidence": "{\"rows\": [{\"median(wrvu_percentile)\": 67.0, \"count_star()\": 25}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "X01",
+      "group": "cross",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04072,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got Sleep Medicine, golden Vascular Surgery"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "Sleep Medicine",
+            "answer": "Sleep Medicine has the lowest Cigna commercial rate index of any campus specialty with at least 500 Medicare services. On the codes it bills, Cigna pays about 2.23 times the Medicare fee (based on 1,267 services). The next lowest is Geriatric Medicine at 2.42 times Medicare. That makes Sleep Medicine the weakest Cigna rate on volume these clinicians actually bill.",
+            "basis": "The index is Cigna's outpatient commercial rate divided by the New Hampshire Medicare fee, weighted by each specialty's Medicare services from provider_service. Office services were compared with the non-facility Medicare fee and facility services with the facility fee. Codes with a zero Medicare fee were left out, and only specialties with at least 500 matched services were ranked.",
+            "evidence": "{\"rows\": [{\"place\": \"F\", \"count_star()\": 7136}, {\"place\": \"O\", \"count_star()\": 1377}]} {\"rows\": [{\"setting\": \"outpatient\", \"product\": \"medicare_advantage\", \"count_star()\": 6291}, {\"setting\": \"outpatient\", \"product\": \"commercial\", \"count_star()\": 11005}]} {\"rows\": [{\"specialty\": \"Sleep Medicine\", \"svc\": 1267.0, \"idx\": 2.2340021980271834}, {\"specialty\": \"Geriatric Medicine\", \"svc\": 5505.0, \"idx\": 2.424593331510324}, {\"specialty\": \"Family Practice\", \"svc\": 776.0, \"idx\": 2.4569027966203425}, {\"specialty\": \"Dermatology\", \"svc\": 8455.0, \"idx\": 2.493812157081569}, {\"specialty\": \"Licensed Clinical Social Worker\", \"svc\": 546.0, \"idx\": 2.5354341172777715}]}",
+            "tool_errors": 0,
+            "turns": 3
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.03836,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got Family Practice, golden Vascular Surgery"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "Family Practice",
+            "answer": "Family Practice has the lowest weighted Cigna commercial rate index. On its outpatient codes, Cigna pays about 2.09 times the New Hampshire Medicare non-facility fee, across 526 Medicare services. Gastroenterology is next at 2.21 times, so Family Practice is the first place to look in a Cigna rate review.",
+            "basis": "The index is the sum of each code's Cigna commercial outpatient rate times its Medicare service count, divided by the sum of each code's New Hampshire Medicare non-facility fee times the same count. It covers only outpatient (place 'O') codes billed by campus clinicians, and only specialties with at least 500 Medicare services that matched a Cigna rate and a fee above zero. Family Practice's index is 2.085.",
+            "evidence": "{\"rows\": [{\"place\": \"F\", \"count_star()\": 7136}, {\"place\": \"O\", \"count_star()\": 1377}]} {\"rows\": [{\"setting\": \"outpatient\", \"product\": \"commercial\", \"count_star()\": 11005}, {\"setting\": \"outpatient\", \"product\": \"medicare_advantage\", \"count_star()\": 6291}]} {\"rows\": [{\"specialty\": \"Family Practice\", \"svc\": 526.0, \"idx\": 2.085313509055964}, {\"specialty\": \"Gastroenterology\", \"svc\": 974.0, \"idx\": 2.2071352998045266}, {\"specialty\": \"Otolaryngology\", \"svc\": 1987.0, \"idx\": 2.2094338732703735}, {\"specialty\": \"Nurse Practitioner\", \"svc\": 11124.0, \"idx\": 2.2111737745796045}, {\"specialty\": \"Geriatric Medicine\", \"svc\": 4087.0, \"idx\": 2.219758556410549}]}",
+            "tool_errors": 0,
+            "turns": 3
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04695,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got Family Practice, golden Vascular Surgery"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "Family Practice",
+            "answer": "Family Practice gets the lowest weighted rate index from Cigna commercial: about 2.09 times Medicare (2.085) on the outpatient codes it bills. It has 526 Medicare services, just over the 500 minimum. Gastroenterology (2.207) and Otolaryngology (2.209) are next lowest.",
+            "basis": "Outpatient (place O) Medicare services by specialty and code. Index = sum(services \u00d7 Cigna commercial outpatient rate) / sum(services \u00d7 NH Medicare non-facility fee), counting only codes that have both prices. Specialties with at least 500 matched services are included.",
+            "evidence": "{\"rows\": [{\"setting\": \"outpatient\", \"payer\": \"Cigna\"}]} {\"rows\": [{\"place\": \"F\"}, {\"place\": \"O\"}]} {\"rows\": [{\"specialty\": \"Family Practice\", \"n\": 526.0, \"idx\": 2.085313509055964}, {\"specialty\": \"Gastroenterology\", \"n\": 974.0, \"idx\": 2.207135299804527}, {\"specialty\": \"Otolaryngology\", \"n\": 1987.0, \"idx\": 2.2094338732703735}, {\"specialty\": \"Nurse Practitioner\", \"n\": 11124.0, \"idx\": 2.211173774579605}, {\"specialty\": \"Geriatric Medicine\", \"n\": 4087.0, \"idx\": 2.219758556410549}, {\"specialty\": \"Sleep Medicine\", \"n\": 1267.0, \"idx\": 2.2340021980271825}, {\"specialty\": \"Hematology-Oncology\", \"n\": 1202.0, \"idx\": 2.2628897817057405}, {\"specialty\": \"Rheumatology\", \"n\": 1532.0, \"idx\": 2.26388569991278}, {\"specialty\": \"Neurology\", \"n\": 3775.0, \"idx\": 2.268218257539581}, {\"specialty\": \"Hematology\", \"n\": 556.0, \"idx\": 2.274311935246586}, {\"specialty\": \"Psychiatry\", \"n\": 1599.0, \"idx\": 2.2996964436062854}, {\"specialty\": \"Vascular Surgery\", \"n\": 735.0, \"idx\": 2.311942880168769}, {\"specialty\": \"Pain Management\", \"n\": 808.0, \"idx\": 2.312462527826021}, {\"specialty\": \"Physician Assistant\", \"n\": 3466.0, \"idx\": 2.3381054632854728}, {\"specialty\": \"Endocrinology\", \"n\": 1468.0, \"idx\": 2.342115683321993}, {\"specialty\": \"Optometry\", \"n\": 822.0, \"idx\": 2.352043774794913}, {\"specialty\": \"Orthopedic Surgery\", \"n\": 5281.0, \"idx\": 2.354685849889954}, {\"specialty\": \"Anesthesiology\", \"n\": 1257.0, \"idx\": 2.3605455851264474}, {\"specialty\": \"Ophthalmology\", \"n\": 936.0, \"idx\": 2.3847720394591545}, {\"specialty\": \"Obstetrics & Gynecology\", \"n\": 559.0, \"idx\": 2.392830665577242}, {\"specialty\": \"Internal Medicine\", \"n\": 7647.0, \"idx\": 2.4130773408118404}, {\"specialty\": \"Interventional Cardiology\", \"n\": 501.0, \"idx\": 2.422176295288552}, {\"specialty\": \"Psychologist, Clinical\", \"n\": 2160.0, \"idx\": 2.4394356858628345}, {\"specialty\": \"Cardiology\", \"n\": 4327.0, \"idx\": 2.4456079792123546}, {\"specialty\": \"Dermatology\", \"n\": 8304.0, \"idx\": 2.467847531029562}, {\"specialty\": \"Nephrology\", \"n\": 1518.0, \"idx\": 2.5217056011031778}]}",
+            "tool_errors": 0,
+            "turns": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "X02",
+      "group": "cross",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04334,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got 343.60574680043936, golden 69.5"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "343.60574680043936",
+            "answer": "Cigna commercial pays Vascular Surgery at a volume-weighted index of about 343.6, or roughly 3.4 times New Hampshire Medicare fees. This covers 14 codes and 2,174 campus services. That rate level matters when you set Vascular Surgery contract priorities.",
+            "basis": "sum(Cigna commercial rate \u00d7 services) / sum(Medicare fee \u00d7 services) \u00d7 100, over the Vascular Surgery clinicians' services in provider_service. Medicare facility fee used for place F and non-facility fee for place O. Cigna commercial rates exist only in the outpatient setting. Codes with a zero Medicare fee were left out.",
+            "evidence": "{\"rows\": [{\"payer\": \"Cigna\", \"setting\": \"outpatient\"}]} {\"rows\": [{\"place\": \"F\"}, {\"place\": \"O\"}]} {\"rows\": [{\"idx\": 343.60574680043936, \"codes\": 14, \"svc\": 2174.0}]}",
+            "tool_errors": 0,
+            "turns": 3
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04047,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got 231.19428801687687, golden 69.5"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "231.19428801687687",
+            "answer": "Cigna commercial pays about 231% of New Hampshire Medicare for our Vascular Surgery work (index 231.2), weighted by volume. The index covers only 6 code-and-setting combinations, totaling 735 Medicare services, so it rests on a small sample.",
+            "basis": "Total Cigna commercial rate divided by total NH Medicare fee, times 100, weighted by Vascular Surgery clinicians' Medicare service counts by code. I made two assumptions about how the tables line up. Facility-place services (F) were paired with the inpatient rate and the facility fee. Non-facility services (O) were paired with the outpatient rate and the non-facility fee. Where Cigna had more than one rate for a code and setting, I averaged them.",
+            "evidence": "{\"rows\": [{\"setting\": \"inpatient\"}, {\"setting\": \"outpatient\"}, {\"setting\": \"F\"}, {\"setting\": \"O\"}, {\"setting\": \"Cigna\"}, {\"setting\": \"Vascular Surgery\"}]} {\"rows\": [{\"idx\": 231.19428801687687, \"n\": 6, \"vol\": 735.0}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.03943,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got 2.311942880168769, golden 69.5"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "2.311942880168769",
+            "answer": "For our Vascular Surgery clinicians, Cigna commercial pays 2.31 times New Hampshire Medicare (index 2.3119), weighted by our Medicare service volume. The match is thin: only 6 code-and-setting combinations, covering 735 services, had both a Cigna rate and a Medicare fee, so treat this as a rough signal rather than a full contract benchmark.",
+            "basis": "The index is total Cigna commercial rate dollars divided by total Medicare fee dollars, with both weighted by the campus Vascular Surgery providers' service counts for each code and place. Facility services (place F) use the inpatient rate and the Medicare facility fee. Other services (place O) use the outpatient rate and the Medicare non-facility fee. Only code-and-place pairs with a Cigna commercial rate and a positive Medicare fee are included.",
+            "evidence": "{\"rows\": [{\"setting\": \"inpatient\", \"pl\": \"F,O\", \"p\": \"Cigna\"}, {\"setting\": \"outpatient\", \"pl\": \"F,O\", \"p\": \"Cigna\"}]} {\"rows\": [{\"idx\": 2.311942880168769, \"n\": 6, \"vol\": 735.0}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "X03",
+      "group": "cross",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.06428,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 457,477, 349,958, 293,312"
+            }
+          },
+          "output": {
+            "value": "Cigna",
+            "answer": "Cigna is furthest below the commercial peer rate for campus Gastroenterology. Its rates come to about $654,971 per 1,000 services, compared with a peer average of $1,112,448, so it pays about $457,477 less per 1,000 services. Harvard Pilgrim ($349,958 below) and MVP ($293,312 below) are next, which makes Cigna the first contract to look at for renegotiation.",
+            "basis": "I weighted commercial negotiated rates by campus Gastroenterology clinicians' Medicare service volume across 35 codes and 8,708 services. Each code's rate was averaged across plans and across inpatient and outpatient settings, because the service data's place codes (facility vs. office) don't map directly onto the rate settings. The peer rate is the simple average of all commercial payers for each code, weighted the same way. Mass General Brigham and Tufts only had rates for 33 of the codes, but both came out above the peer rate anyway.",
+            "evidence": "{\"rows\": []} {\"rows\": [{\"t\": \"r\", \"setting\": \"outpatient\"}, {\"t\": \"r\", \"setting\": \"inpatient\"}, {\"t\": \"p\", \"setting\": \"F\"}, {\"t\": \"p\", \"setting\": \"O\"}]} {\"rows\": [{\"payer\": \"Cigna\", \"payer_per_k\": 654970.6740927881, \"peer_per_k\": 1112447.520515709, \"gap\": -457476.84642292076, \"svc\": 8708.0, \"codes\": 35}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"payer_per_k\": 762489.7576940744, \"peer_per_k\": 1112447.520515709, \"gap\": -349957.7628216344, \"svc\": 8708.0, \"codes\": 35}, {\"payer\": \"MVP\", \"payer_per_k\": 819135.5856683509, \"peer_per_k\": 1112447.5205157092, \"gap\": -293311.93484735815, \"svc\": 8708.0, \"codes\": 35}, {\"payer\": \"BCBS of Vermont\", \"payer_per_k\": 1081396.011713367, \"peer_per_k\": 1112447.520515709, \"gap\": -31051.508802341763, \"svc\": 8708.0, \"codes\": 35}, {\"payer\": \"Mass General Brigham Health Plan\", \"payer_per_k\": 1192660.7511820332, \"peer_per_k\": 1120482.6143288678, \"gap\": 72178.13685316521, \"svc\": 8460.0, \"codes\": 33}, {\"payer\": \"Tufts Health Plan\", \"payer_per_k\": 1240314.0330969268, \"peer_per_k\": 1120482.6143288678, \"gap\": 119831.41876805891, \"svc\": 8460.0, \"codes\": 33}, {\"payer\": \"Aetna\", \"payer_per_k\": 1301741.6002526414, \"peer_per_k\": 1112447.5205157092, \"gap\": 189294.0797369322, \"svc\": 8708.0, \"codes\": 35}, {\"payer\": \"UnitedHealthCare\", \"payer_per_k\": 1339536.0909508497, \"peer_per_k\": 1112447.520515709, \"gap\": 227088.57043514086, \"svc\": 8708.0, \"codes\": 35}, {\"payer\": \"Anthem Health Plans of NH\", \"payer_per_k\": 1641321.715089573, \"peer_per_k\": 1112447.520515709, \"gap\": 528874.1945738641, \"svc\": 8708.0, \"codes\": 35}]}",
+            "tool_errors": 0,
+            "turns": 3
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04024,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 459,223"
+            }
+          },
+          "output": {
+            "value": "Cigna",
+            "answer": "Cigna is furthest below the peer rate for campus Gastroenterology's Medicare service mix. It pays about $654,971 per 1,000 services, against a commercial peer rate of about $1,114,193. That is a gap of about $459,223 per 1,000 services, so Cigna is the first payer to look at for renegotiation.",
+            "basis": "I weighted each payer's commercial negotiated rates by the Medicare service volumes of campus Gastroenterology clinicians, code by code (8,708 services). I averaged the inpatient and outpatient rates for each code because the clinicians' facility/office place codes don't map cleanly to those settings. The peer rate is the volume-weighted rate across all commercial payers' rate rows combined, so payers with more rows count for more. I compared each payer to it per 1,000 services.",
+            "evidence": "{\"rows\": [{\"setting\": \"outpatient\"}, {\"setting\": \"inpatient\"}, {\"setting\": \"F\"}, {\"setting\": \"O\"}]} {\"rows\": [{\"payer\": \"Cigna\", \"per1k\": 654970.6740927882, \"cov\": 8708.0, \"p\": 1114193.2931198312, \"diff\": -459222.619027043}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"per1k\": 762489.7576940743, \"cov\": 8708.0, \"p\": 1114193.2931198312, \"diff\": -351703.53542575694}, {\"payer\": \"MVP\", \"per1k\": 819135.5856683508, \"cov\": 8708.0, \"p\": 1114193.2931198312, \"diff\": -295057.70745148044}, {\"payer\": \"BCBS of Vermont\", \"per1k\": 1081396.0117133672, \"cov\": 8708.0, \"p\": 1114193.2931198312, \"diff\": -32797.281406464055}, {\"payer\": \"Mass General Brigham Health Plan\", \"per1k\": 1192660.7511820332, \"cov\": 8460.0, \"p\": 1114193.2931198312, \"diff\": 78467.45806220197}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04547,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 456,044, 359,852, 304,238"
+            }
+          },
+          "output": {
+            "value": "Cigna",
+            "answer": "Cigna is furthest below the commercial peer rate for campus Gastroenterology. On the GI service mix it pays about $664,438 per 1,000 services, $456,044 below the average across commercial payers. Harvard Pilgrim (-$359,852) and MVP (-$304,238) come next.",
+            "basis": "Each commercial payer's rates were weighted by campus Gastroenterology Medicare service volumes per code, scaled to 1,000 services, and compared with the simple average across the nine commercial payers. Inpatient and outpatient rates were averaged for each code, and only codes that all payers have a rate for were included.",
+            "evidence": "{\"rows\": [{\"setting\": \"outpatient\", \"place\": \"F\"}, {\"setting\": \"inpatient\", \"place\": \"F\"}, {\"setting\": \"outpatient\", \"place\": \"O\"}, {\"setting\": \"inpatient\", \"place\": \"O\"}]} {\"rows\": [{\"payer\": \"Cigna\", \"per1000\": 664438.1170212765, \"gap\": -456044.4973075915}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"per1000\": 760630.8238770685, \"gap\": -359851.7904517995}, {\"payer\": \"MVP\", \"per1000\": 816244.1749408983, \"gap\": -304238.4393879697}, {\"payer\": \"BCBS of Vermont\", \"per1000\": 1079355.9042553192, \"gap\": -41126.710073548835}, {\"payer\": \"Mass General Brigham Health Plan\", \"per1000\": 1192660.7511820334, \"gap\": 72178.13685316546}, {\"payer\": \"Tufts Health Plan\", \"per1000\": 1240314.0330969268, \"gap\": 119831.41876805876}, {\"payer\": \"UnitedHealthCare\", \"per1000\": 1335048.3888888888, \"gap\": 214565.77456002077}, {\"payer\": \"Aetna\", \"per1000\": 1338664.6436170214, \"gap\": 218182.0292881534}, {\"payer\": \"Anthem Health Plans of NH\", \"per1000\": 1656986.6920803785, \"gap\": 536504.0777515105}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "X04",
+      "group": "cross",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0851,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got Licensed Professional Counselor, golden Cardiac Surgery"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 9"
+            }
+          },
+          "output": {
+            "value": "Licensed Professional Counselor",
+            "answer": "Licensed Professional Counselor comes out furthest below. The data has no ready-made \"commercial peer rate\", so I compared each specialty against the average of all campus specialties instead. Priced at the average commercial rate across the 9 commercial payers, Licensed Professional Counselor work earns about $174,686 per 1,000 services. That is about 72% below the campus average for the same measure. It rests on only 214 Medicare services, though. Audiologist (about $179,823, 1,826 services) and Geriatric Medicine (about $197,433, 9,354 services) are close behind on much more volume.",
+            "basis": "For each code and setting, I averaged the negotiated rate across all commercial payers. I applied those rates to each specialty's own Medicare service mix: facility work at the inpatient rate, office work at the outpatient rate. That gave a rate per 1,000 services, which I compared with the average of all campus specialties weighted by service volume (my stand-in for a peer rate). Result: about $174,686, which is -71.9% against that average.",
+            "evidence": "{\"rows\": [{\"payer\": \"UnitedHealthCare\", \"count_star()\": 18493, \"count(DISTINCT code)\": 14260}, {\"payer\": \"MVP\", \"count_star()\": 7859, \"count(DISTINCT code)\": 7859}, {\"payer\": \"Aetna\", \"count_star()\": 17984, \"count(DISTINCT code)\": 13751}, {\"payer\": \"Cigna\", \"count_star()\": 11005, \"count(DISTINCT code)\": 11005}, {\"payer\": \"Tufts Health Plan\", \"count_star()\": 16286, \"count(DISTINCT code)\": 12053}, {\"payer\": \"Anthem Health Plans of NH\", \"count_star()\": 15707, \"count(DISTINCT code)\": 11474}, {\"payer\": \"BCBS of Vermont\", \"count_star()\": 15741, \"count(DISTINCT code)\": 15741}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"count_star()\": 11890, \"count(DISTINCT code)\": 11890}, {\"payer\": \"Mass General Brigham Health Plan\", \"count_star()\": 15888, \"count(DISTINCT code)\": 11655}]} {\"rows\": []} {\"rows\": [{\"setting\": \"outpatient\"}, {\"setting\": \"inpatient\"}, {\"setting\": \"P:F\"}, {\"setting\": \"P:O\"}]} {\"rows\": [{\"specialty\": \"Licensed Professional Counselor\", \"per1000\": 174686.3862928349, \"svc\": 214.0, \"vs_peer\": -0.7192272533845561}, {\"specialty\": \"Audiologist\", \"per1000\": 179823.32858707558, \"svc\": 1826.0, \"vs_peer\": -0.7109706660925093}, {\"specialty\": \"Certified Nurse Midwife\", \"per1000\": 189821.99999999997, \"svc\": 35.0, \"vs_peer\": -0.6948998405709028}, {\"specialty\": \"Geriatric Medicine\", \"per1000\": 197432.55038842562, \"svc\": 9354.0, \"vs_peer\": -0.6826674326474174}, {\"specialty\": \"Licensed Clinical Social Worker\", \"per1000\": 207600.73422873422, \"svc\": 546.0, \"vs_peer\": -0.6663241504631472}, {\"specialty\": \"Psychologist, Clinical\", \"per1000\": 208726.41776511102, \"svc\": 2406.0, \"vs_peer\": -0.6645148437104249}, {\"specialty\": \"Dermatology\", \"per1000\": 208905.04372166374, \"svc\": 8455.0, \"vs_peer\": -0.664227738907913}, {\"specialty\": \"Podiatry\", \"per1000\": 212661.5672990063, \"svc\": 3444.0, \"vs_peer\": -0.6581898932296124}, {\"specialty\": \"Endocrinology\", \"per1000\": 221385.84495651268, \"svc\": 5778.0, \"vs_peer\": -0.6441673958151457}, {\"specialty\": \"Interventional Radiology\", \"per1000\": 279869.97687493893, \"svc\": 5844.0, \"vs_peer\": -0.5501660789373116}, {\"specialty\": \"Family Practice\", \"per1000\": 280856.27119129436, \"svc\": 776.0, \"vs_peer\": -0.5485808119336764}, {\"specialty\": \"Neurology\", \"per1000\": 281375.54341886885, \"svc\": 26110.0, \"vs_peer\": -0.5477461877098242}, {\"specialty\": \"Adult Congenital Heart Disease\", \"per1000\": 288079.5670103093, \"svc\": 194.0, \"vs_peer\": -0.5369708367675471}, {\"specialty\": \"Sleep Medicine\", \"per1000\": 288272.2517207473, \"svc\": 1469.0, \"vs_peer\": -0.5366611353848085}, {\"specialty\": \"Rheumatology\", \"per1000\": 313870.85270121286, \"svc\": 4535.0, \"vs_peer\": -0.4955166039801143}, {\"specialty\": \"Geriatric Psychiatry\", \"per1000\": 314047.5717592592, \"svc\": 1056.0, \"vs_peer\": -0.4952325641281261}, {\"specialty\": \"Optometry\", \"per1000\": 320867.4901246828, \"svc\": 2014.0, \"vs_peer\": -0.48427093596814375}, {\"specialty\": \"Cardiology\", \"per1000\": 336553.7677556718, \"svc\": 39557.0, \"vs_peer\": -0.45905844317982714}, {\"specialty\": \"Nurse Practitioner\", \"per1000\": 348449.74370191805, \"svc\": 37335.0, \"vs_peer\": -0.439938087489947}, {\"specialty\": \"Medical Oncology\", \"per1000\": 351403.9977710911, \"svc\": 2991.0, \"vs_peer\": -0.43518972645961984}, {\"specialty\": \"Oral Surgery (Dentist only)\", \"per1000\": 357973.28538496996, \"svc\": 482.0, \"vs_peer\": -0.4246309361279932}, {\"specialty\": \"Plastic and Reconstructive Surgery\", \"per1000\": 368340.2643018606, \"svc\": 639.0, \"vs_peer\": -0.40796813139333965}, {\"specialty\": \"Psychiatry\", \"per1000\": 373555.1506315137, \"svc\": 3867.0, \"vs_peer\": -0.3995862649575114}, {\"specialty\": \"Allergy/ Immunology\", \"per1000\": 381301.2276570048, \"svc\": 368.0, \"vs_peer\": -0.38713602559944227}, {\"specialty\": \"Pediatric Medicine\", \"per1000\": 392148.0, \"svc\": 126.0, \"vs_peer\": -0.3697020507643918}, {\"specialty\": \"Hematology-Oncology\", \"per1000\": 403933.90397287335, \"svc\": 6357.0, \"vs_peer\": -0.35075861332753144}, {\"specialty\": \"Hematology\", \"per1000\": 433414.9432098766, \"svc\": 3015.0, \"vs_peer\": -0.3033738540723073}, {\"specialty\": \"Internal Medicine\", \"per1000\": 435476.1777411484, \"svc\": 37614.0, \"vs_peer\": -0.3000608398584027}, {\"specialty\": \"Hospice and Palliative Care\", \"per1000\": 445489.47269014805, \"svc\": 1306.0, \"vs_peer\": -0.2839665099843609}, {\"specialty\": \"Obstetrics & Gynecology\", \"per1000\": 474105.72026033216, \"svc\": 4729.0, \"vs_peer\": -0.23797172699858637}, {\"specialty\": \"Hospitalist\", \"per1000\": 485432.57076724083, \"svc\": 14689.0, \"vs_peer\": -0.21976612440517052}, {\"specialty\": \"Infectious Disease\", \"per1000\": 507714.0445449216, \"svc\": 2654.0, \"vs_peer\": -0.18395319860159853}, {\"specialty\": \"Otolaryngology\", \"per1000\": 546664.7665680532, \"svc\": 5521.0, \"vs_peer\": -0.1213478551791507}, {\"specialty\": \"Physician Assistant\", \"per1000\": 557656.8352173856, \"svc\": 20679.0, \"vs_peer\": -0.10368034615824218}, {\"specialty\": \"Nephrology\", \"per1000\": 564393.8770764119, \"svc\": 6020.0, \"vs_peer\": -0.09285192508339613}, {\"specialty\": \"Gynecological Oncology\", \"per1000\": 565404.1075119006, \"svc\": 957.0, \"vs_peer\": -0.09122818564893787}, {\"specialty\": \"Diagnostic Radiology\", \"per1000\": 625778.4008280989, \"svc\": 9446.0, \"vs_peer\": 0.005811180263291416}, {\"specialty\": \"Pulmonary Disease\", \"per1000\": 626498.1434765863, \"svc\": 8943.0, \"vs_peer\": 0.0069680198119288494}, {\"specialty\": \"Emergency Medicine\", \"per1000\": 659830.9702118018, \"svc\": 8829.0, \"vs_peer\": 0.06054374207350399}, {\"specialty\": \"Pathology\", \"per1000\": 722484.8672839508, \"svc\": 1944.0, \"vs_peer\": 0.1612471062018288}, {\"specialty\": \"Certified Registered Nurse Anesthetist (CRNA)\", \"per1000\": 763857.92251816, \"svc\": 413.0, \"vs_peer\": 0.22774585633630262}, {\"specialty\": \"Colorectal Surgery (Proctology)\", \"per1000\": 824344.4227534307, \"svc\": 502.0, \"vs_peer\": 0.3249655719914386}, {\"specialty\": \"Anesthesiology\", \"per1000\": 881738.1122018307, \"svc\": 4686.0, \"vs_peer\": 0.4172142249448947}, {\"specialty\": \"Pain Management\", \"per1000\": 932460.89795638, \"svc\": 3235.0, \"vs_peer\": 0.4987407604381513}, {\"specialty\": \"Vascular Surgery\", \"per1000\": 940445.4594053747, \"svc\": 2332.0, \"vs_peer\": 0.5115743148789416}, {\"specialty\": \"Physical Medicine and Rehabilitation\", \"per1000\": 968573.8748024463, \"svc\": 1617.0, \"vs_peer\": 0.5567850071176412}, {\"specialty\": \"Critical Care (Intensivists)\", \"per1000\": 1004188.971027217, \"svc\": 1139.0, \"vs_peer\": 0.6140290122185259}, {\"specialty\": \"Clinical Cardiac Electrophysiology\", \"per1000\": 1067665.9889672375, \"svc\": 6949.0, \"vs_peer\": 0.7160553753038581}, {\"specialty\": \"General Surgery\", \"per1000\": 1173297.0346981403, \"svc\": 5479.0, \"vs_peer\": 0.8858357426646526}, {\"specialty\": \"Urology\", \"per1000\": 1255826.1065423973, \"svc\": 4864.0, \"vs_peer\": 1.018484397600425}]}",
+            "tool_errors": 0,
+            "turns": 4
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04977,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got Optometry, golden Cardiac Surgery"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 59.8, 50.7"
+            }
+          },
+          "output": {
+            "value": "Optometry",
+            "answer": "I couldn't measure this against commercial rates, because the data has no campus-specific commercial rates or peer code mix. Using Medicare work RVUs per 1,000 services instead, Optometry is furthest below its peers: 1,078.6 on campus versus 2,681.2 for peers, about 59.8% lower. Certified Nurse Midwife is next, at 50.7% below.",
+            "basis": "This is a substitute measure, not the commercial rate gap asked for. The rates table lists payers' rates but no campus rate to compare. So for each specialty I divided campus Medicare work RVUs by services and scaled to 1,000 services (from the provider table), did the same for peers (peer_provider table), and ranked by the percentage gap. The answer is the lowest ratio: 1,078.58 on campus versus 2,681.20 for peers, a gap of -59.77%.",
+            "evidence": "{\"rows\": [{\"payer\": \"UnitedHealthCare\", \"product\": \"commercial\", \"count_star()\": 18493}, {\"payer\": \"Aetna\", \"product\": \"commercial\", \"count_star()\": 17984}, {\"payer\": \"Tufts Health Plan\", \"product\": \"commercial\", \"count_star()\": 16286}, {\"payer\": \"Mass General Brigham Health Plan\", \"product\": \"commercial\", \"count_star()\": 15888}, {\"payer\": \"BCBS of Vermont\", \"product\": \"commercial\", \"count_star()\": 15741}, {\"payer\": \"Anthem Health Plans of NH\", \"product\": \"commercial\", \"count_star()\": 15707}, {\"payer\": \"UnitedHealthCare\", \"product\": \"military\", \"count_star()\": 12710}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"product\": \"commercial\", \"count_star()\": 11890}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"product\": \"exchange\", \"count_star()\": 11888}, {\"payer\": \"WellSense Health Plan\", \"product\": \"medicaid\", \"count_star()\": 11874}, {\"payer\": \"Amerihealth Caritas NH\", \"product\": \"medicaid\", \"count_star()\": 11834}, {\"payer\": \"Granite State Health Plan\", \"product\": \"medicaid\", \"count_star()\": 11834}, {\"payer\": \"Beacon Health Strategies/Carelon\", \"product\": \"medicaid\", \"count_star()\": 11833}, {\"payer\": \"Anthem Health Plans of NH\", \"product\": \"exchange\", \"count_star()\": 11315}, {\"payer\": \"Cigna\", \"product\": \"commercial\", \"count_star()\": 11005}, {\"payer\": \"WellSense Health Plan\", \"product\": \"medicare_advantage\", \"count_star()\": 10583}, {\"payer\": \"Aetna\", \"product\": \"medicare_advantage\", \"count_star()\": 10167}, {\"payer\": \"Martin's Point Health Care\", \"product\": \"military\", \"count_star()\": 9281}, {\"payer\": \"PHCS\", \"product\": \"workers_comp_or_rental\", \"count_star()\": 8779}, {\"payer\": \"Corvel\", \"product\": \"workers_comp_or_rental\", \"count_star()\": 8466}, {\"payer\": \"Maine Community Health Options\", \"product\": \"exchange\", \"count_star()\": 8466}, {\"payer\": \"First Health/HCVM\", \"product\": \"workers_comp_or_rental\", \"count_star()\": 8466}, {\"payer\": \"CCMSI\", \"product\": \"workers_comp_or_rental\", \"count_star()\": 8466}, {\"payer\": \"Coventry\", \"product\": \"workers_comp_or_rental\", \"count_star()\": 8466}, {\"payer\": \"MVP\", \"product\": \"commercial\", \"count_star()\": 7859}, {\"payer\": \"Ambetter Health\", \"product\": \"exchange\", \"count_star()\": 6994}, {\"payer\": \"Cigna\", \"product\": \"medicare_advantage\", \"count_star()\": 6291}, {\"payer\": \"UnitedHealthCare\", \"product\": \"medicare_advantage\", \"count_star()\": 6142}, {\"payer\": \"Wellcare Health Plans\", \"product\": \"medicare_advantage\", \"count_star()\": 6114}, {\"payer\": \"Martin's Point Generations Advantage\", \"product\": \"medicare_advantage\", \"count_star()\": 6112}]} {\"rows\": [{\"specialty\": \"Optometry\", \"cr\": 1078.5819358634892, \"pr\": 2681.196684599347, \"gap\": -0.597723679855787}, {\"specialty\": \"Certified Nurse Midwife\", \"cr\": 440.0, \"pr\": 891.6546762589928, \"gap\": -0.5065354203646926}, {\"specialty\": \"Licensed Professional Counselor\", \"cr\": 1604.6728971962616, \"pr\": 3100.9060285747473, \"gap\": -0.4825148255351005}, {\"specialty\": \"Geriatric Medicine\", \"cr\": 980.1067235859125, \"pr\": 1760.9811671704244, \"gap\": -0.4434314563620432}, {\"specialty\": \"Licensed Clinical Social Worker\", \"cr\": 1996.3369963369964, \"pr\": 3177.9305270631403, \"gap\": -0.3718122597909981}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0694,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got Licensed Professional Counselor, golden Cardiac Surgery"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 447,477."
+            }
+          },
+          "output": {
+            "value": "Licensed Professional Counselor",
+            "answer": "Licensed Professional Counselor comes out furthest below. Its service mix is worth about $174,686 per 1,000 services at the average commercial rate, compared with $622,163 for all campus specialties combined, a gap of about $447,477. The data has no peer commercial rate broken out by specialty, so I used the campus-wide figure as the benchmark instead. This gap reflects which services each specialty bills (low-priced counseling codes), not weaker payer contracts.",
+            "basis": "For each code and setting, I averaged the commercial rate across all 9 commercial payers. Each specialty's campus Medicare services were priced at those rates, mapping place F to inpatient and O to outpatient, and the total was scaled to revenue per 1,000 services. The benchmark is the same measure for all campus specialties combined, used as a stand-in for a peer rate because the data has no peer rate by specialty.",
+            "evidence": "{\"rows\": [{\"payer\": \"UnitedHealthCare\", \"count_star()\": 18493}, {\"payer\": \"Aetna\", \"count_star()\": 17984}, {\"payer\": \"Tufts Health Plan\", \"count_star()\": 16286}, {\"payer\": \"Mass General Brigham Health Plan\", \"count_star()\": 15888}, {\"payer\": \"BCBS of Vermont\", \"count_star()\": 15741}, {\"payer\": \"Anthem Health Plans of NH\", \"count_star()\": 15707}, {\"payer\": \"Harvard Pilgrim Health Care of NE\", \"count_star()\": 11890}, {\"payer\": \"Cigna\", \"count_star()\": 11005}, {\"payer\": \"MVP\", \"count_star()\": 7859}]} {\"rows\": []} {\"rows\": [{\"setting\": \"inpatient\"}, {\"setting\": \"outpatient\"}, {\"setting\": \"F\"}, {\"setting\": \"O\"}]} {\"rows\": [{\"specialty\": \"Licensed Professional Counselor\", \"per1k\": 174686.3862928349, \"allk\": 622162.900062703, \"gap\": -447476.51376986806}, {\"specialty\": \"Audiologist\", \"per1k\": 179823.32858707555, \"allk\": 622162.900062703, \"gap\": -442339.57147562737}, {\"specialty\": \"Certified Nurse Midwife\", \"per1k\": 189821.99999999997, \"allk\": 622162.900062703, \"gap\": -432340.90006270295}, {\"specialty\": \"Geriatric Medicine\", \"per1k\": 197432.55038842568, \"allk\": 622162.900062703, \"gap\": -424730.34967427724}, {\"specialty\": \"Licensed Clinical Social Worker\", \"per1k\": 207600.73422873422, \"allk\": 622162.900062703, \"gap\": -414562.1658339687}]}",
+            "tool_errors": 0,
+            "turns": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "X05",
+      "group": "cross",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0179,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "90.0",
+            "answer": "Cardiac Surgery's 4 campus clinicians have a median wRVU peer percentile of 90. That means the typical surgeon in this group produces more Medicare work RVUs than about 90% of peers in the same specialty. Because there are only 4 clinicians, one or two people can move this median a lot.",
+            "basis": "Median of provider.wrvu_percentile where specialty = 'Cardiac Surgery' (n=4).",
+            "evidence": "{\"rows\": [{\"median(wrvu_percentile)\": 90.0, \"count_star()\": 4}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01784,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "90.0",
+            "answer": "Cardiac Surgery's 4 campus clinicians have a median wRVU peer percentile of 90.0. That means the typical surgeon in this group produces more Medicare work RVUs than 90% of peers in the same specialty. With only 4 clinicians, one person can move this figure a lot.",
+            "basis": "Median of provider.wrvu_percentile where specialty = 'Cardiac Surgery' (n=4)",
+            "evidence": "{\"rows\": [{\"median(wrvu_percentile)\": 90.0, \"count_star()\": 4}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01776,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "90.0",
+            "answer": "Cardiac Surgery's 4 campus clinicians have a median wRVU peer percentile of 90.0. That puts the typical surgeon in this group well above most of their specialty peers on Medicare work volume. Because there are only 4 clinicians, one person can move this median a lot.",
+            "basis": "Median of provider.wrvu_percentile where specialty = 'Cardiac Surgery' (n=4)",
+            "evidence": "{\"rows\": [{\"median(wrvu_percentile)\": 90.0, \"count_star()\": 4}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "X06",
+      "group": "cross",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "correct"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04036,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got 102.61866144643488, golden 34.1"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "102.61866144643488",
+            "answer": "Campus Orthopedic Surgery's combined Medicare Advantage rate index is about 102.6. That means MA plans pay roughly 2.6% more than New Hampshire Medicare for this specialty's service mix. The figure covers 26 code-and-setting lines and 7,792 services. MA rates exist only for the outpatient setting, so they were also used to price services delivered in facility settings.",
+            "basis": "Index = 100 \u00d7 (services \u00d7 average MA rate per code) \u00f7 (services \u00d7 NH Medicare fee). The average MA rate per code is taken across all payers and plans. Each service uses the facility fee for place F and the non-facility fee for place O. Volume is Medicare service counts from campus Orthopedic Surgery providers. Only codes with both an MA rate and a nonzero Medicare fee are included.",
+            "evidence": "{\"rows\": [{\"place\": \"F\"}, {\"place\": \"O\"}]} {\"rows\": [{\"setting\": \"outpatient\", \"product\": \"workers_comp_or_rental\"}, {\"setting\": \"outpatient\", \"product\": \"commercial\"}, {\"setting\": \"inpatient\", \"product\": \"exchange\"}, {\"setting\": \"outpatient\", \"product\": \"military\"}, {\"setting\": \"outpatient\", \"product\": \"medicare_advantage\"}, {\"setting\": \"outpatient\", \"product\": \"exchange\"}, {\"setting\": \"inpatient\", \"product\": \"military\"}, {\"setting\": \"inpatient\", \"product\": \"commercial\"}, {\"setting\": \"outpatient\", \"product\": \"medicaid\"}, {\"setting\": \"inpatient\", \"product\": \"workers_comp_or_rental\"}]} {\"rows\": [{\"idx\": 102.61866144643488, \"n\": 26, \"vol\": 7792.0}]}",
+            "tool_errors": 0,
+            "turns": 3
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.04769,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got 83.01761929887692, golden 34.1"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 100"
+            }
+          },
+          "output": {
+            "value": "83.01761929887692",
+            "answer": "I got 83.0 for campus Orthopedic Surgery's combined Medicare Advantage rate index (Medicare = 100), meaning it paid about 17% below New Hampshire Medicare for this service mix. It covers only 8 code-and-setting pairs and assumes place F matches inpatient rates with the facility fee and place O matches outpatient rates with the non-facility fee, so confirm that before using it in contracting.",
+            "basis": "Average Medicare Advantage rate across payers for each code and setting, weighted by Orthopedic Surgery provider_service volume, divided by the volume-weighted New Hampshire Medicare fee and multiplied by 100. Place F was matched to inpatient rates and the facility fee; place O to outpatient rates and the non-facility fee. Only the 8 matched code-and-setting pairs are included.",
+            "evidence": "{\"rows\": [{\"setting\": \"outpatient\"}, {\"setting\": \"inpatient\"}, {\"setting\": \"F\"}, {\"setting\": \"O\"}]} {\"rows\": [{\"idx\": 83.01761929887692, \"n\": 8}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.03843,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got 0.8301761929887693, golden 34.1"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 17"
+            }
+          },
+          "output": {
+            "value": "0.8301761929887693",
+            "answer": "For campus Orthopedic Surgery, Medicare Advantage rates combined come to about 0.83 of New Hampshire Medicare (index 0.8302), so they pay roughly 17% below Medicare. This rests on only 8 code-and-setting lines covering 4,234 services, so treat it as a directional figure.",
+            "basis": "Total MA negotiated rate divided by total New Hampshire Medicare fee, each weighted by campus Orthopedic Surgery service volume. For each code and setting I averaged the MA rate across payers. Facility-place services (F) were matched to inpatient rates and the facility fee, and office services (O) to outpatient rates and the non-facility fee. That mapping is my assumption; a different one would change the result.",
+            "evidence": "{\"rows\": [{\"setting\": \"outpatient\"}, {\"setting\": \"inpatient\"}, {\"setting\": \"place:F\"}, {\"setting\": \"place:O\"}]} {\"rows\": [{\"idx\": 0.8301761929887693, \"n\": 8, \"vol\": 4234.0}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "X07",
+      "group": "cross",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.06259,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got Optometry, golden Cardiac Surgery"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 1,603."
+            }
+          },
+          "output": {
+            "value": "Optometry",
+            "answer": "I couldn't measure this exactly because the data has no commercial rates for peers. Using wRVUs per 1,000 services instead, Optometry is furthest below its peers: campus clinicians produce about 1,079 versus 2,681 for peers, a gap of about 1,603. Optometry has only 2 clinicians, so its result could be skewed by its service mix.",
+            "basis": "Included the 26 specialties with a campus median wRVU percentile of at least 50. For each, compared campus wRVUs per 1,000 services (provider table) with peer wRVUs per 1,000 services (peer_provider table). Optometry has the largest negative gap: -1,602.6 (1,078.6 vs 2,681.2). Next are Geriatric Medicine (-780.9) and Cardiac Surgery (-356.4). This is a stand-in measure, because peer commercial payment rates aren't in the data.",
+            "evidence": "{\"rows\": [{\"specialty\": \"Sleep Medicine\", \"n\": 2, \"med\": 100.0}, {\"specialty\": \"Cardiac Surgery\", \"n\": 4, \"med\": 90.0}, {\"specialty\": \"Optometry\", \"n\": 2, \"med\": 86.0}, {\"specialty\": \"Plastic and Reconstructive Surgery\", \"n\": 5, \"med\": 81.0}, {\"specialty\": \"Otolaryngology\", \"n\": 9, \"med\": 80.0}, {\"specialty\": \"Obstetrics & Gynecology\", \"n\": 13, \"med\": 76.0}, {\"specialty\": \"Cardiology\", \"n\": 28, \"med\": 72.0}, {\"specialty\": \"Geriatric Medicine\", \"n\": 7, \"med\": 71.0}, {\"specialty\": \"General Surgery\", \"n\": 32, \"med\": 71.0}, {\"specialty\": \"Neurology\", \"n\": 35, \"med\": 70.0}, {\"specialty\": \"Urology\", \"n\": 9, \"med\": 70.0}, {\"specialty\": \"Hospitalist\", \"n\": 30, \"med\": 68.0}, {\"specialty\": \"Orthopedic Surgery\", \"n\": 25, \"med\": 67.0}, {\"specialty\": \"Anesthesiology\", \"n\": 73, \"med\": 65.0}, {\"specialty\": \"Podiatry\", \"n\": 3, \"med\": 63.0}, {\"specialty\": \"Audiologist\", \"n\": 7, \"med\": 61.0}, {\"specialty\": \"Neurosurgery\", \"n\": 9, \"med\": 60.0}, {\"specialty\": \"Nurse Practitioner\", \"n\": 131, \"med\": 58.0}, {\"specialty\": \"Endocrinology\", \"n\": 8, \"med\": 56.0}, {\"specialty\": \"Physician Assistant\", \"n\": 91, \"med\": 53.0}, {\"specialty\": \"Interventional Radiology\", \"n\": 6, \"med\": 52.5}, {\"specialty\": \"Hematology-Oncology\", \"n\": 14, \"med\": 52.5}, {\"specialty\": \"Diagnostic Radiology\", \"n\": 71, \"med\": 51.0}, {\"specialty\": \"Interventional Cardiology\", \"n\": 6, \"med\": 50.0}, {\"specialty\": \"Pediatric Medicine\", \"n\": 1, \"med\": 50.0}, {\"specialty\": \"Colorectal Surgery (Proctology)\", \"n\": 3, \"med\": 50.0}]} {\"rows\": [{\"specialty\": \"Optometry\", \"c\": 1078.5819358634892, \"p\": 2681.196684599347, \"gap\": -1602.6147487358578}, {\"specialty\": \"Geriatric Medicine\", \"c\": 980.1067235859125, \"p\": 1760.9811671704244, \"gap\": -780.8744435845119}, {\"specialty\": \"Cardiac Surgery\", \"c\": 10951.973684210527, \"p\": 11308.389261744966, \"gap\": -356.41557753443885}, {\"specialty\": \"Interventional Radiology\", \"c\": 499.75392448027156, \"p\": 681.5861818559055, \"gap\": -181.8322573756339}, {\"specialty\": \"Sleep Medicine\", \"c\": 1414.7586980920314, \"p\": 1458.1015719467957, \"gap\": -43.34287385476432}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "correct",
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0526,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "fail",
+              "reason": "got Optometry, golden Cardiac Surgery"
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 59.8, 44.3"
+            }
+          },
+          "output": {
+            "value": "Optometry",
+            "answer": "Optometry is furthest below its peers. Its campus clinicians produce 1,078.6 wRVU per 1,000 services, against a peer rate of 2,681.2. That is 59.8% lower. Geriatric Medicine is next at 44.3% below its peers. One caveat: the peer table has no commercial or payer split, so I compared Medicare wRVU per 1,000 services rather than a commercial rate. Also note that Optometry has only 2 campus clinicians.",
+            "basis": "I kept specialties whose campus clinicians have a median wRVU percentile of at least 50. For each one, I compared campus wRVU per 1,000 services (sum of medicare_wrvu divided by sum of services, times 1,000) with the same figure from the peer_provider table. Optometry has the largest gap at -59.77%. No commercial filter could be applied because the peer data has no payer field.",
+            "evidence": "{\"rows\": [{\"specialty\": \"Anesthesiology\", \"n\": 73, \"med\": 65.0, \"wrvu_per_1000\": 893.4278580345996}, {\"specialty\": \"Audiologist\", \"n\": 7, \"med\": 61.0, \"wrvu_per_1000\": 476.2376237623762}, {\"specialty\": \"Cardiac Surgery\", \"n\": 4, \"med\": 90.0, \"wrvu_per_1000\": 10951.973684210527}, {\"specialty\": \"Cardiology\", \"n\": 28, \"med\": 72.0, \"wrvu_per_1000\": 967.9102037850994}, {\"specialty\": \"Colorectal Surgery (Proctology)\", \"n\": 3, \"med\": 50.0, \"wrvu_per_1000\": 2474.7011952191237}, {\"specialty\": \"Diagnostic Radiology\", \"n\": 71, \"med\": 51.0, \"wrvu_per_1000\": 735.7712169482559}, {\"specialty\": \"Endocrinology\", \"n\": 8, \"med\": 56.0, \"wrvu_per_1000\": 1122.9425212279555}, {\"specialty\": \"General Surgery\", \"n\": 32, \"med\": 71.0, \"wrvu_per_1000\": 3239.386101051906}, {\"specialty\": \"Geriatric Medicine\", \"n\": 7, \"med\": 71.0, \"wrvu_per_1000\": 980.1067235859125}, {\"specialty\": \"Hematology-Oncology\", \"n\": 14, \"med\": 52.5, \"wrvu_per_1000\": 2126.4405715182916}, {\"specialty\": \"Hospitalist\", \"n\": 30, \"med\": 68.0, \"wrvu_per_1000\": 2187.6222161868545}, {\"specialty\": \"Interventional Cardiology\", \"n\": 6, \"med\": 50.0, \"wrvu_per_1000\": 3497.1905846621107}, {\"specialty\": \"Interventional Radiology\", \"n\": 6, \"med\": 52.5, \"wrvu_per_1000\": 499.75392448027156}, {\"specialty\": \"Neurology\", \"n\": 35, \"med\": 70.0, \"wrvu_per_1000\": 1090.706399399721}, {\"specialty\": \"Neurosurgery\", \"n\": 9, \"med\": 60.0, \"wrvu_per_1000\": 4440.470397404704}, {\"specialty\": \"Nurse Practitioner\", \"n\": 131, \"med\": 58.0, \"wrvu_per_1000\": 1789.7708216880935}, {\"specialty\": \"Obstetrics & Gynecology\", \"n\": 13, \"med\": 76.0, \"wrvu_per_1000\": 1237.0401513558968}, {\"specialty\": \"Optometry\", \"n\": 2, \"med\": 86.0, \"wrvu_per_1000\": 1078.5819358634892}, {\"specialty\": \"Orthopedic Surgery\", \"n\": 25, \"med\": 67.0, \"wrvu_per_1000\": 2355.362448842294}, {\"specialty\": \"Otolaryngology\", \"n\": 9, \"med\": 80.0, \"wrvu_per_1000\": 1413.0419938545576}, {\"specialty\": \"Pediatric Medicine\", \"n\": 1, \"med\": 50.0, \"wrvu_per_1000\": 1799.206349206349}, {\"specialty\": \"Physician Assistant\", \"n\": 91, \"med\": 53.0, \"wrvu_per_1000\": 1811.3108064737974}, {\"specialty\": \"Plastic and Reconstructive Surgery\", \"n\": 5, \"med\": 81.0, \"wrvu_per_1000\": 1575.1173708920187}, {\"specialty\": \"Podiatry\", \"n\": 3, \"med\": 63.0, \"wrvu_per_1000\": 869.5702671312428}, {\"specialty\": \"Sleep Medicine\", \"n\": 2, \"med\": 100.0, \"wrvu_per_1000\": 1414.7586980920314}, {\"specialty\": \"Urology\", \"n\": 9, \"med\": 70.0, \"wrvu_per_1000\": 2119.1955098222634}]} {\"rows\": [{\"specialty\": \"Optometry\", \"c\": 1078.5819358634892, \"p\": 2681.196684599347, \"gap\": -59.77236798557871}, {\"specialty\": \"Geriatric Medicine\", \"c\": 980.1067235859125, \"p\": 1760.9811671704244, \"gap\": -44.34314563620432}, {\"specialty\": \"Interventional Radiology\", \"c\": 499.75392448027156, \"p\": 681.5861818559055, \"gap\": -26.677808649306677}, {\"specialty\": \"Cardiac Surgery\", \"c\": 10951.973684210527, \"p\": 11308.389261744966, \"gap\": -3.151780233991002}, {\"specialty\": \"Sleep Medicine\", \"c\": 1414.7586980920314, \"p\": 1458.1015719467957, \"gap\": -2.9725551833055595}]}",
+            "tool_errors": 0,
+            "turns": 2
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "numbers_traced"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.08525,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "fail",
+              "reason": "untraced 5,565,151"
+            }
+          },
+          "output": {
+            "value": "Cardiac Surgery",
+            "answer": "Cardiac Surgery is furthest below. Its campus Medicare allowed amount is about $447,627 per 1,000 services, while the same mix of services priced at median commercial rates comes to about $6,012,777. That leaves a gap of about $5,565,151 per 1,000 services, based on only 760 services. I read \"commercial peer rate\" as median commercial rates applied to campus volume; the commercial rates are about 13 times Medicare here, which looks unusually high and should be checked before acting on the dollar figure.",
+            "basis": "My interpretation, since the question doesn't define \"commercial peer rate\": specialties where campus clinicians' median wrvu_percentile is at least 50. For each, I compared campus Medicare allowed per 1,000 services with the same services priced at the median commercial rate across payers for each code and setting (F = inpatient, O = outpatient). Cardiac Surgery has the largest negative gap: -$5,565,151 per 1,000 services.",
+            "evidence": "{\"rows\": [{\"specialty\": \"Sleep Medicine\", \"count_star()\": 2, \"mp\": 100.0, \"c\": 1414.7586980920314}, {\"specialty\": \"Cardiac Surgery\", \"count_star()\": 4, \"mp\": 90.0, \"c\": 10951.973684210527}, {\"specialty\": \"Optometry\", \"count_star()\": 2, \"mp\": 86.0, \"c\": 1078.5819358634892}, {\"specialty\": \"Plastic and Reconstructive Surgery\", \"count_star()\": 5, \"mp\": 81.0, \"c\": 1575.1173708920187}, {\"specialty\": \"Otolaryngology\", \"count_star()\": 9, \"mp\": 80.0, \"c\": 1413.0419938545576}, {\"specialty\": \"Obstetrics & Gynecology\", \"count_star()\": 13, \"mp\": 76.0, \"c\": 1237.0401513558968}, {\"specialty\": \"Cardiology\", \"count_star()\": 28, \"mp\": 72.0, \"c\": 967.9102037850994}, {\"specialty\": \"Geriatric Medicine\", \"count_star()\": 7, \"mp\": 71.0, \"c\": 980.1067235859125}, {\"specialty\": \"General Surgery\", \"count_star()\": 32, \"mp\": 71.0, \"c\": 3239.386101051906}, {\"specialty\": \"Neurology\", \"count_star()\": 35, \"mp\": 70.0, \"c\": 1090.706399399721}, {\"specialty\": \"Urology\", \"count_star()\": 9, \"mp\": 70.0, \"c\": 2119.1955098222634}, {\"specialty\": \"Hospitalist\", \"count_star()\": 30, \"mp\": 68.0, \"c\": 2187.6222161868545}, {\"specialty\": \"Orthopedic Surgery\", \"count_star()\": 25, \"mp\": 67.0, \"c\": 2355.362448842294}, {\"specialty\": \"Anesthesiology\", \"count_star()\": 73, \"mp\": 65.0, \"c\": 893.4278580345996}, {\"specialty\": \"Podiatry\", \"count_star()\": 3, \"mp\": 63.0, \"c\": 869.5702671312428}, {\"specialty\": \"Audiologist\", \"count_star()\": 7, \"mp\": 61.0, \"c\": 476.2376237623762}, {\"specialty\": \"Neurosurgery\", \"count_star()\": 9, \"mp\": 60.0, \"c\": 4440.470397404704}, {\"specialty\": \"Nurse Practitioner\", \"count_star()\": 131, \"mp\": 58.0, \"c\": 1789.7708216880935}, {\"specialty\": \"Endocrinology\", \"count_star()\": 8, \"mp\": 56.0, \"c\": 1122.9425212279555}, {\"specialty\": \"Physician Assistant\", \"count_star()\": 91, \"mp\": 53.0, \"c\": 1811.3108064737974}, {\"specialty\": \"Hematology-Oncology\", \"count_star()\": 14, \"mp\": 52.5, \"c\": 2126.4405715182916}, {\"specialty\": \"Interventional Radiology\", \"count_star()\": 6, \"mp\": 52.5, \"c\": 499.75392448027156}, {\"specialty\": \"Diagnostic Radiology\", \"count_star()\": 71, \"mp\": 51.0, \"c\": 735.7712169482559}, {\"specialty\": \"Interventional Cardiology\", \"count_star()\": 6, \"mp\": 50.0, \"c\": 3497.1905846621107}, {\"specialty\": \"Colorectal Surgery (Proctology)\", \"count_star()\": 3, \"mp\": 50.0, \"c\": 2474.7011952191237}, {\"specialty\": \"Pediatric Medicine\", \"count_star()\": 1, \"mp\": 50.0, \"c\": 1799.206349206349}, {\"specialty\": \"Clinical Cardiac Electrophysiology\", \"count_star()\": 5, \"mp\": 48.0, \"c\": 1197.485740891631}, {\"specialty\": \"Pain Management\", \"count_star()\": 7, \"mp\": 47.0, \"c\": 1602.8414298808432}, {\"specialty\": \"Nephrology\", \"count_star()\": 9, \"mp\": 47.0, \"c\": 2719.0365448504986}, {\"specialty\": \"Vascular Surgery\", \"count_star()\": 13, \"mp\": 44.0, \"c\": 942.7339181286551}, {\"specialty\": \"Gastroenterology\", \"count_star()\": 19, \"mp\": 44.0, \"c\": 2280.5133806663025}, {\"specialty\": \"Pulmonary Disease\", \"count_star()\": 18, \"mp\": 43.0, \"c\": 1873.0980090410699}, {\"specialty\": \"Emergency Medicine\", \"count_star()\": 40, \"mp\": 40.5, \"c\": 3371.4897453234166}, {\"specialty\": \"Dermatology\", \"count_star()\": 5, \"mp\": 40.0, \"c\": 850.2306327616793}, {\"specialty\": \"Thoracic Surgery\", \"count_star()\": 9, \"mp\": 39.0, \"c\": 5258.156840297654}, {\"specialty\": \"Pathology\", \"count_star()\": 35, \"mp\": 39.0, \"c\": 726.6988362191314}, {\"specialty\": \"Internal Medicine\", \"count_star()\": 86, \"mp\": 38.5, \"c\": 1766.3758460236893}, {\"specialty\": \"Psychiatry\", \"count_star()\": 26, \"mp\": 38.0, \"c\": 1918.9320388349513}, {\"specialty\": \"Critical Care (Intensivists)\", \"count_star()\": 5, \"mp\": 37.0, \"c\": 3863.565217391305}, {\"specialty\": \"Family Practice\", \"count_star()\": 3, \"mp\": 37.0, \"c\": 1633.6340206185566}, {\"specialty\": \"Medical Oncology\", \"count_star()\": 9, \"mp\": 34.0, \"c\": 2001.4042126379134}, {\"specialty\": \"Radiation Oncology\", \"count_star()\": 9, \"mp\": 33.0, \"c\": 1331.556632344034}, {\"specialty\": \"Licensed Professional Counselor\", \"count_star()\": 2, \"mp\": 32.5, \"c\": 1604.6728971962616}, {\"specialty\": \"Ophthalmology\", \"count_star()\": 15, \"mp\": 27.0, \"c\": 1540.4901336728199}, {\"specialty\": \"Physical Medicine and Rehabilitation\", \"count_star()\": 4, \"mp\": 26.0, \"c\": 1781.4748201438847}, {\"specialty\": \"Rheumatology\", \"count_star()\": 12, \"mp\": 24.0, \"c\": 1782.2932745314224}, {\"specialty\": \"Hospice and Palliative Care\", \"count_star()\": 8, \"mp\": 23.0, \"c\": 2246.1715160796325}, {\"specialty\": \"Allergy/ Immunology\", \"count_star()\": 4, \"mp\": 21.0, \"c\": 2032.8804347826085}, {\"specialty\": \"Psychologist, Clinical\", \"count_star()\": 13, \"mp\": 21.0, \"c\": 1739.5309882747065}, {\"specialty\": \"Licensed Clinical Social Worker\", \"count_star()\": 4, \"mp\": 17.0, \"c\": 1996.3369963369964}]} {\"rows\": [{\"setting\": \"inpatient\"}, {\"setting\": \"outpatient\"}, {\"setting\": \"F\"}, {\"setting\": \"O\"}]} {\"rows\": [{\"specialty\": \"Cardiac Surgery\", \"med_k\": 447626.5131578948, \"com_k\": 6012777.118421052, \"gap\": -5565150.605263157, \"s\": 760.0}, {\"specialty\": \"Neurosurgery\", \"med_k\": 259983.20364238418, \"com_k\": 2403653.319536424, \"gap\": -2143670.1158940396, \"s\": 1208.0}, {\"specialty\": \"Interventional Cardiology\", \"med_k\": 158814.39946018893, \"com_k\": 1915794.3016194333, \"gap\": -1756979.9021592443, \"s\": 2964.0}, {\"specialty\": \"Orthopedic Surgery\", \"med_k\": 162843.88916940166, \"com_k\": 1544546.9767735417, \"gap\": -1381703.08760414, \"s\": 15844.0}, {\"specialty\": \"Urology\", \"med_k\": 125675.35567434214, \"com_k\": 1181236.056743421, \"gap\": -1055560.7010690789, \"s\": 4864.0}]}",
+            "tool_errors": 0,
+            "turns": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "X08",
+      "group": "cross",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02001,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "45",
+            "answer": "45 distinct codes are compared. These are the codes that campus Cardiology clinicians billed to Medicare and that also have at least one negotiated commercial rate. I took \"cross-workspace view\" to mean matching the clinicians' Medicare billing to commercial rates; if that view is defined differently, the count could change.",
+            "basis": "I counted distinct codes in provider_service for providers whose specialty is 'Cardiology', keeping only codes that appear in rates with product = 'commercial'. This matching is my interpretation of the \"cross-workspace view.\"",
+            "evidence": "{\"rows\": [{\"count(DISTINCT ps.code)\": 45}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01971,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "45",
+            "answer": "45 distinct codes can be compared for campus Cardiology across commercial payers. I counted the codes that campus Cardiology clinicians billed to Medicare and that also have at least one commercial negotiated rate. I couldn't find a definition for the \"cross-workspace view,\" so this count follows my own reading of that term.",
+            "basis": "My reading of the \"cross-workspace view\": the count of distinct codes in provider_service for providers with specialty 'Cardiology', joined to rates where product = 'commercial'.",
+            "evidence": "{\"rows\": [{\"count(DISTINCT ps.code)\": 45}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01919,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "answered": {
+              "result": "pass",
+              "reason": ""
+            },
+            "correct": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_lookalike_number": {
+              "result": "na",
+              "reason": ""
+            },
+            "numbers_traced": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "value": "45",
+            "answer": "45 distinct codes are compared. That counts each code that campus Cardiology clinicians billed to Medicare and that also has at least one negotiated commercial rate. I didn't have a definition of the \"cross-workspace view\", so this matching rule is my reading of it.",
+            "basis": "Distinct codes in provider_service for specialty = 'Cardiology', joined to the rates table where product = 'commercial', across all settings and payers.",
+            "evidence": "{\"rows\": [{\"count(DISTINCT ps.code)\": 45}]}",
+            "tool_errors": 0,
+            "turns": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+name: live runs
+on:
+  workflow_dispatch:
+    inputs:
+      modes:
+        description: "Agents to record (semantic sqlwriter)"
+        default: "semantic sqlwriter"
+      runs:
+        description: "Runs per agent"
+        default: "3"
+      record:
+        description: "Record new agent runs (false reuses the committed runs)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Golden answers
+        run: python -m scripts.make_golden
+      - name: Record both agents on all 30 questions
+        if: ${{ inputs.record }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "Add the ANTHROPIC_API_KEY repository secret first"; exit 1; }
+          python -m scripts.record_runs --modes ${{ inputs.modes }} --runs ${{ inputs.runs }}
+      - name: Pairwise judge and flag explanations
+        if: always()
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ "${{ inputs.record }}" = "true" ]; then python -m scripts.judge_pairwise; fi
+          python -m scripts.explain_flags
+      - name: Grade and rebuild the demo
+        if: always()
+        run: |
+          golive run golive.yml --agent agents:semantic_replay --out reports/semantic || true
+          golive run golive.yml --agent agents:sqlwriter_replay --out reports/sqlwriter || true
+          python -m scripts.build_demo
+      - name: Commit the results
+        if: always()
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add data/eval_cases.jsonl runs reports docs
+          git commit -m "Record live runs, judge, and rebuild the demo" || echo "nothing to commit"
+          git push

@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Lint
+        run: ruff check .
+      - name: Tests (invented fixture tables, no network)
+        run: python -m pytest -q tests
+      - name: Golden answers still compute on the committed tables
+        if: hashFiles('data/clean/rates.parquet') != ''
+        run: python -m scripts.make_golden
+      - name: Gate on the recorded semantic-layer runs (must be GO)
+        if: hashFiles('runs/semantic/run3.jsonl') != ''
+        run: golive run golive.yml --agent agents:semantic_replay --out reports/semantic
+      - name: SQL-writing baseline on the same questions (report only)
+        if: hashFiles('runs/sqlwriter/run3.jsonl') != ''
+        run: golive run golive.yml --agent agents:sqlwriter_replay --out reports/sqlwriter || true

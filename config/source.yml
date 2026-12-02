@@ -1,0 +1,6 @@
+# The one hospital this build reads. Everything hospital-specific lives here, so the same code onboards
+# another hospital by changing these four lines.
+price_transparency_index: "https://www.dartmouth-hitchcock.org/cms-hpt.txt"   # the hospital's CMS cms-hpt.txt
+location_match: "MARY HITCHCOCK"   # which location block in that index to load
+campus_zip: "03756"                # campus clinicians are those billing from this zip and street
+campus_street: "medical center dr"

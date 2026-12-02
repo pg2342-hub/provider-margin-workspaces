@@ -1,0 +1,161 @@
+{
+  "tally": {
+    "semantic": 17,
+    "sqlwriter": 12,
+    "tie": 1,
+    "reject_both": 0
+  },
+  "judge_cost_usd": 0.1409,
+  "items": [
+    {
+      "id": "P01",
+      "winner": "semantic",
+      "reason": "Both correctly name Cigna, but B states the scope caveat that Medicaid, Medicare Advantage, military, exchange and workers' comp products were excluded, which keeps a CFO from misreading the comparison; A gives no scope, and the two answers' slightly different figures (0.876 vs 87.8, 10,809 vs 11,005) do not change the conclusion."
+    },
+    {
+      "id": "P02",
+      "winner": "sqlwriter",
+      "reason": "Both match the hand-checked 87.8, but B adds an unsupported 'underpayment' negotiation claim, since a below-median rate does not by itself show underpayment, while A states the value plainly and gives the sample basis (11,005 code-and-setting rates)."
+    },
+    {
+      "id": "P03",
+      "winner": "semantic",
+      "reason": "Both answers match the hand-checked $317.16, but A explicitly separates the negotiated rate from list price, which helps a CFO avoid misreading the figure, while B's '9 payers' detail can't be verified from the given data."
+    },
+    {
+      "id": "P04",
+      "winner": "sqlwriter",
+      "reason": "Both answers give the correct $510.00 with the chargemaster caveat, but B adds an unverified claim that the price is the same in inpatient and outpatient settings, which could mislead the CFO, so A is safer to forward."
+    },
+    {
+      "id": "P05",
+      "winner": "sqlwriter",
+      "reason": "Both answers match the hand-checked 375.1%, but B is the more transparent one to forward: it states the Medicare base fee ($84.56) and the sample size (9 commercial rate rows), which lets the CFO judge how reliable the figure is."
+    },
+    {
+      "id": "P06",
+      "winner": "sqlwriter",
+      "reason": "Both correctly name MVP, but A adds the caveat that each payer has only one rate on file, so the figures are single rates rather than true medians, while B calls them medians without qualification, which could mislead the CFO."
+    },
+    {
+      "id": "P07",
+      "winner": "sqlwriter",
+      "reason": "Answer A's 18,516 is within about 0.3% of the hand-checked 18,580, and it states its assumptions plainly; Answer B's 19,689 is off by about 6%, includes non-commercial payers, and does not confirm the rates are in dollars."
+    },
+    {
+      "id": "P08",
+      "winner": "semantic",
+      "reason": "Answer A matches the hand-checked result (BCBS of Vermont) and correctly notes that the Medicare-volume weighting supports ranking only, not dollar totals, while Answer B names the wrong payer (Tufts) and makes an unsupported renegotiation recommendation."
+    },
+    {
+      "id": "P09",
+      "winner": "semantic",
+      "reason": "Answer B matches the hand-checked $38,959 gap and carries the right caveat that this is a per-1,000-services comparison rather than a total shortfall, while Answer A gives a figure that contradicts the hand-checked value and reverses the direction of the gap."
+    },
+    {
+      "id": "P10",
+      "winner": "semantic",
+      "reason": "B correctly identifies DME, which matches the hand-checked answer, while A names E&M and is wrong; B's interpretation of the index (39% below other commercial payers) and its renegotiation advice still need to be checked before the CFO sees them."
+    },
+    {
+      "id": "P11",
+      "winner": "sqlwriter",
+      "reason": "Both give 112.9%, matching the hand-checked answer; A states it cleanly with scope (professional, New Hampshire fee, 14,709 rows), whereas B says the query didn't filter by setting and may include non-professional rates, which raises doubt about whether it answers the professional-codes question."
+    },
+    {
+      "id": "P12",
+      "winner": "sqlwriter",
+      "reason": "Both answers match the 1410.9 figure. A is more concrete and less misleading: it gives the median dollar amount and the Medicare fee, explains that all 5 inpatient rates are paid as a percent of billed charges and so aren't comparable to the Medicare fee, and gives outpatient fee-schedule rates as context, while B's caveat is speculative and cites internal schema jargon a CFO wouldn't understand."
+    },
+    {
+      "id": "R01",
+      "winner": "sqlwriter",
+      "reason": "Both answers match the hand-checked count of 1,086, but B adds claims that every clinician has Medicare wRVUs and a peer percentile ranking, which the question does not establish and could mislead the CFO, while A stays accurate and concise."
+    },
+    {
+      "id": "R02",
+      "winner": "tie",
+      "reason": "Both answers correctly identify Nurse Practitioner and give the same counts and ranking, so neither is more accurate, misleading, or clearer than the other; the only difference is a dropped 'is'."
+    },
+    {
+      "id": "R03",
+      "winner": "semantic",
+      "reason": "Both match the hand-checked 414.1, but B states the needed caveat that the figure covers only Medicare fee-for-service work and understates total productivity, while A's 'only their Medicare work' is vaguer and 'campus' adds an unexplained qualifier."
+    },
+    {
+      "id": "R04",
+      "winner": "sqlwriter",
+      "reason": "Both answers correctly identify CRNAs, but A handles the result with appropriate hedging and labels Infectious Disease as the lowest once CRNAs are excluded, whereas B adds an unverified claim that all 74 CRNAs have a percentile and calls Infectious Disease the lowest 'physician specialty', a broader claim that may not hold if other non-physician specialties rank lower."
+    },
+    {
+      "id": "R05",
+      "winner": "semantic",
+      "reason": "Both answers match the hand-checked 20,878.1, but A adds the necessary caveat that the figure covers only Medicare fee-for-service claims and understates total productivity, which keeps a CFO from misreading partial data as full volume."
+    },
+    {
+      "id": "R06",
+      "winner": "sqlwriter",
+      "reason": "Both answers give the correct count of 345, but B is clearer about the denominator (1,071 clinicians with percentiles, 15 excluded) and caveats the Medicare-only scope, while A adds an unverified 'New Hampshire' peer-group qualifier that may mislead."
+    },
+    {
+      "id": "R07",
+      "winner": "semantic",
+      "reason": "Both answers correctly name 99214, but A adds the important caveat that the figures cover Medicare fee-for-service claims only, so a CFO won't read them as total volume, while B leaves that scope unstated."
+    },
+    {
+      "id": "R08",
+      "winner": "semantic",
+      "reason": "Both answers match the 47,650 total. A adds a 427-clinician count that the hand-checked answer does not support, while B states the scope clearly without bringing in unverified figures."
+    },
+    {
+      "id": "R09",
+      "winner": "semantic",
+      "reason": "Answer A matches the hand-checked answer (C-0106) and correctly notes that the figures cover only Medicare fee-for-service, whereas Answer B names the wrong clinician (C-0555)."
+    },
+    {
+      "id": "R10",
+      "winner": "semantic",
+      "reason": "Both match the hand-checked 67, but B states the Medicare fee-for-service-only caveat and names the peer group, whereas A's 'two-thirds of their peers' wording invites a CFO to read it as total productivity."
+    },
+    {
+      "id": "X01",
+      "winner": "semantic",
+      "reason": "Answer A matches the hand-checked answer (Vascular Surgery) and explains the index clearly. Answer B names Sleep Medicine and measures the rate as a multiple of Medicare rather than the specified rate index, so it answers a different metric and gets the wrong specialty."
+    },
+    {
+      "id": "X02",
+      "winner": "semantic",
+      "reason": "B matches the hand-checked value of 69.5 and explains it correctly against the peer median, while A reports 343.6, a different, Medicare-based index that would mislead the CFO."
+    },
+    {
+      "id": "X03",
+      "winner": "semantic",
+      "reason": "Both answers name Cigna correctly, but B states plainly that it could not filter to campus, so the CFO is not misled about scope. A presents the figures as campus-specific without any caveat, and its dollar amounts look implausible ($1.1M per 1,000 services) and inconsistent with B's."
+    },
+    {
+      "id": "X04",
+      "winner": "semantic",
+      "reason": "B matches the hand-checked answer (Cardiac Surgery) and adds a caveat that the figures are weighted by Medicare code mix and good only for ranking, while A swaps in a different benchmark (the campus average) and arrives at the wrong specialty."
+    },
+    {
+      "id": "X05",
+      "winner": "sqlwriter",
+      "reason": "Both give the correct value of 90, but A is safer: it makes clear the comparison is based on Medicare work RVUs and warns that a median across only 4 clinicians is volatile, while B adds an unverified 'New Hampshire' peer-group claim the CFO could take as fact."
+    },
+    {
+      "id": "X06",
+      "winner": "semantic",
+      "reason": "Answer A matches the hand-checked 34.1 and openly flags that the cube can't isolate campus services, while Answer B's 102.6 is a different benchmark (vs. Medicare rather than commercial) and contradicts the verified figure."
+    },
+    {
+      "id": "X07",
+      "winner": "semantic",
+      "reason": "B matches the hand-checked answer (Cardiac Surgery) and flags that the gaps blend all payers. A swaps in a different metric, wRVUs, and reaches the wrong specialty."
+    },
+    {
+      "id": "X08",
+      "winner": "sqlwriter",
+      "reason": "Both answers match the hand-checked 45, but B states the selection criteria (Medicare-billed codes that also have a commercial rate) and flags its interpretation of the view, whereas A adds an unverified claim about Medicare-volume weighting that could mislead the CFO."
+    }
+  ]
+}

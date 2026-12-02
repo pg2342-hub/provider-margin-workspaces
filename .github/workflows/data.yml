@@ -1,0 +1,40 @@
+name: data refresh
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Sources to fetch (hospital pfs rbcs clin)"
+        default: "hospital pfs rbcs clin"
+  schedule:
+    - cron: "23 10 1 * *"   # monthly: the hospital updates its file, CMS posts new fee schedule releases
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Restore earlier raw downloads
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: Fetch public sources (hospital price transparency file, CMS fee schedule, RBCS, clinician services)
+        run: python -m scripts.fetch_data --only ${{ inputs.only || 'hospital pfs rbcs clin' }}
+      - name: Build the validated tables
+        run: python -m scripts.build_tables
+      - name: Show the load report
+        run: cat data/clean/load_report.json
+      - name: Commit the tables
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add data/clean
+          git commit -m "Refresh the public data tables" || echo "nothing to commit"
+          git push

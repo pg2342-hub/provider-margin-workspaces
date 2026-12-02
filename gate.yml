@@ -1,0 +1,5 @@
+name: Finance workspace answers go-live gate
+max_critical_failures: 0
+rules:
+  - name: all questions
+    min_pass: 27

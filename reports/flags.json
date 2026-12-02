@@ -1,0 +1,345 @@
+{
+  "flags": [
+    {
+      "id": "pay-1",
+      "workspace": "payer",
+      "subject": "Cigna, Vascular",
+      "headline": "Cigna pays 86 percent of the commercial median on 395 Vascular codes",
+      "numbers": {
+        "payer": "Cigna",
+        "service_subcategory": "Vascular",
+        "rate_index": 86.5,
+        "gap_per_1000_services": 417132.0,
+        "codes": 395
+      },
+      "gap_per_1000": 417132.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 395 Vascular codes, Cigna pays about 86.5 percent of the typical commercial rate. Before acting, the contracting team should check whether a carve-out, a separate fee schedule, or another contract term explains the lower payment.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "pay-2",
+      "workspace": "payer",
+      "subject": "Cigna, Cardiovascular",
+      "headline": "Cigna pays 83 percent of the commercial median on 415 Cardiovascular codes",
+      "numbers": {
+        "payer": "Cigna",
+        "service_subcategory": "Cardiovascular",
+        "rate_index": 82.7,
+        "gap_per_1000_services": 318950.0,
+        "codes": 415
+      },
+      "gap_per_1000": 318950.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 415 cardiovascular codes, Cigna pays about 83 percent of the median commercial rate. Before acting, the contracting team should confirm whether a carve-out, a separate fee schedule, or another contract term explains why these rates sit below other commercial payers.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "pay-3",
+      "workspace": "payer",
+      "subject": "Cigna, Digestive/Gastrointestinal",
+      "headline": "Cigna pays 87 percent of the commercial median on 721 Digestive/Gastrointestinal codes",
+      "numbers": {
+        "payer": "Cigna",
+        "service_subcategory": "Digestive/Gastrointestinal",
+        "rate_index": 87.4,
+        "gap_per_1000_services": 265595.0,
+        "codes": 721
+      },
+      "gap_per_1000": 265595.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 721 Digestive/Gastrointestinal codes, Cigna pays about 87.4 percent of the commercial median rate. Before acting, the contracting team should check whether a carve-out, a different fee schedule, or another contract term explains why these rates run lower.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "pay-4",
+      "workspace": "payer",
+      "subject": "Cigna, Eye",
+      "headline": "Cigna pays 86 percent of the commercial median on 279 Eye codes",
+      "numbers": {
+        "payer": "Cigna",
+        "service_subcategory": "Eye",
+        "rate_index": 86.3,
+        "gap_per_1000_services": 250433.0,
+        "codes": 279
+      },
+      "gap_per_1000": 250433.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 279 Eye codes, Cigna pays about 86 percent of the typical rate paid by other commercial insurers. Before acting, the contracting team should confirm whether a carve-out, a separate fee schedule, or another contract term explains the lower payments.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "pay-5",
+      "workspace": "payer",
+      "subject": "Mass General Brigham Health Plan, Cardiovascular",
+      "headline": "Mass General Brigham Health Plan pays 81 percent of the commercial median on 395 Cardiovascular codes",
+      "numbers": {
+        "payer": "Mass General Brigham Health Plan",
+        "service_subcategory": "Cardiovascular",
+        "rate_index": 80.6,
+        "gap_per_1000_services": 246035.0,
+        "codes": 395
+      },
+      "gap_per_1000": 246035.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 395 Cardiovascular codes, Mass General Brigham Health Plan pays about 81 percent of the commercial median rate. Before acting, the contracting team should confirm whether a carve-out, a different fee schedule, or another contract term explains the lower rates.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "pay-6",
+      "workspace": "payer",
+      "subject": "Cigna, Other Organ Systems",
+      "headline": "Cigna pays 85 percent of the commercial median on 1659 Other Organ Systems codes",
+      "numbers": {
+        "payer": "Cigna",
+        "service_subcategory": "Other Organ Systems",
+        "rate_index": 85.3,
+        "gap_per_1000_services": 162181.0,
+        "codes": 1659
+      },
+      "gap_per_1000": 162181.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 1659 Other Organ Systems codes, Cigna pays about 85.3 percent of the typical commercial rate. Before acting, the contracting team should check whether a carve-out, a different fee schedule, or another contract term explains these lower rates.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "pay-7",
+      "workspace": "payer",
+      "subject": "Cigna, Breast",
+      "headline": "Cigna pays 89 percent of the commercial median on 58 Breast codes",
+      "numbers": {
+        "payer": "Cigna",
+        "service_subcategory": "Breast",
+        "rate_index": 88.8,
+        "gap_per_1000_services": 150068.0,
+        "codes": 58
+      },
+      "gap_per_1000": 150068.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 58 Breast codes, Cigna pays 88.8 percent of the commercial median rate. Before acting, the contracting team should confirm whether a carve-out, a different fee schedule, or another contract term explains the lower payments.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "pay-8",
+      "workspace": "payer",
+      "subject": "Cigna, Musculoskeletal",
+      "headline": "Cigna pays 87 percent of the commercial median on 1963 Musculoskeletal codes",
+      "numbers": {
+        "payer": "Cigna",
+        "service_subcategory": "Musculoskeletal",
+        "rate_index": 87.4,
+        "gap_per_1000_services": 149602.0,
+        "codes": 1963
+      },
+      "gap_per_1000": 149602.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 1,963 musculoskeletal codes, Cigna pays about 87 percent of the median rate other commercial payers pay. Before acting, the contracting team should check whether a carve-out, a separate fee schedule, or another contract term explains these lower rates.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "prod-1",
+      "workspace": "productivity",
+      "subject": "Infectious Disease",
+      "headline": "Infectious Disease: median campus clinician sits at the 14th percentile of regional peers on Medicare wRVUs",
+      "numbers": {
+        "specialty": "Infectious Disease",
+        "wrvu_percentile": 14.0,
+        "providers": 13,
+        "median_wrvu": 353.1
+      },
+      "gap_per_1000": null,
+      "status": "awaiting analyst approval",
+      "explanation": "Among 13 Infectious Disease clinicians, the median produced 353.1 Medicare work units, the 14th percentile of regional peers. Before acting, the physician enterprise should confirm whether this reflects part-time clinical effort, teaching or research time, or work billed mostly to other payers.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "prod-2",
+      "workspace": "productivity",
+      "subject": "Psychologist, Clinical",
+      "headline": "Psychologist, Clinical: median campus clinician sits at the 21st percentile of regional peers on Medicare wRVUs",
+      "numbers": {
+        "specialty": "Psychologist, Clinical",
+        "wrvu_percentile": 21.0,
+        "providers": 13,
+        "median_wrvu": 348.2
+      },
+      "gap_per_1000": null,
+      "status": "awaiting analyst approval",
+      "explanation": "The 13 campus clinical psychologists have a median of 348.2 Medicare work units, the 21st percentile among regional peers. Before acting, the physician enterprise should ask: do part-time clinical hours, teaching or research time, or work billed mostly to other insurers explain this?",
+      "explanation_rejected": null
+    },
+    {
+      "id": "prod-3",
+      "workspace": "productivity",
+      "subject": "Hospice and Palliative Care",
+      "headline": "Hospice and Palliative Care: median campus clinician sits at the 23rd percentile of regional peers on Medicare wRVUs",
+      "numbers": {
+        "specialty": "Hospice and Palliative Care",
+        "wrvu_percentile": 23.0,
+        "providers": 8,
+        "median_wrvu": 369.3
+      },
+      "gap_per_1000": null,
+      "status": "awaiting analyst approval",
+      "explanation": "The 8 campus Hospice and Palliative Care clinicians have a median of 369.3 Medicare work units, the 23rd percentile among regional peers. Before acting, the physician enterprise should check whether part-time schedules, teaching or research time, or work billed mostly to other payers explains this.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "prod-4",
+      "workspace": "productivity",
+      "subject": "Rheumatology",
+      "headline": "Rheumatology: median campus clinician sits at the 24th percentile of regional peers on Medicare wRVUs",
+      "numbers": {
+        "specialty": "Rheumatology",
+        "wrvu_percentile": 24.0,
+        "providers": 12,
+        "median_wrvu": 650.1
+      },
+      "gap_per_1000": null,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 12 campus rheumatologists, the typical clinician logged 650.1 Medicare work units, at the 24th percentile of regional peers. Before acting, the physician group should ask whether this reflects part-time clinic schedules, teaching or research time, or patients covered mostly by other insurers.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "prod-5",
+      "workspace": "productivity",
+      "subject": "Ophthalmology",
+      "headline": "Ophthalmology: median campus clinician sits at the 27th percentile of regional peers on Medicare wRVUs",
+      "numbers": {
+        "specialty": "Ophthalmology",
+        "wrvu_percentile": 27.0,
+        "providers": 15,
+        "median_wrvu": 1411.8
+      },
+      "gap_per_1000": null,
+      "status": "awaiting analyst approval",
+      "explanation": "Among 15 campus ophthalmologists, the median clinician recorded 1,411.8 Medicare work units, placing them at the 27th percentile of regional peers. The physician group should check whether this reflects part-time clinical schedules, teaching or research time, or work billed mostly to other payers.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "prod-6",
+      "workspace": "productivity",
+      "subject": "Radiation Oncology",
+      "headline": "Radiation Oncology: median campus clinician sits at the 33rd percentile of regional peers on Medicare wRVUs",
+      "numbers": {
+        "specialty": "Radiation Oncology",
+        "wrvu_percentile": 33.0,
+        "providers": 9,
+        "median_wrvu": 1518.6
+      },
+      "gap_per_1000": null,
+      "status": "awaiting analyst approval",
+      "explanation": "Among 9 Radiation Oncology clinicians, the median produced 1,518.6 Medicare work units, placing that clinician at the 33rd percentile of regional peers. Before acting, ask whether part-time clinical schedules, teaching or research time, or patients billed mostly to other payers explain the lower Medicare volume.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "x-1",
+      "workspace": "cross",
+      "subject": "Cardiac Surgery x Aetna",
+      "headline": "Cardiac Surgery is busy (median 90th percentile) but Aetna pays it 71 percent of the commercial median",
+      "numbers": {
+        "specialty": "Cardiac Surgery",
+        "payer": "Aetna",
+        "gap_per_1000_services": 683684.0,
+        "weighted_rate_index": 71.3,
+        "specialty_wrvu_percentile": 90.0,
+        "codes": 16
+      },
+      "gap_per_1000": 683684.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Cardiac Surgery ranks at the 90th percentile for workload, yet across 16 codes Aetna pays 71.3 percent of the typical commercial rate. Before acting, contracting should ask: does a carve-out, a bundled rate, or a different fee schedule explain the lower payment?",
+      "explanation_rejected": null
+    },
+    {
+      "id": "x-2",
+      "workspace": "cross",
+      "subject": "Cardiac Surgery x Mass General Brigham Health Plan",
+      "headline": "Cardiac Surgery is busy (median 90th percentile) but Mass General Brigham Health Plan pays it 81 percent of the commercial median",
+      "numbers": {
+        "specialty": "Cardiac Surgery",
+        "payer": "Mass General Brigham Health Plan",
+        "gap_per_1000_services": 381557.0,
+        "weighted_rate_index": 81.3,
+        "specialty_wrvu_percentile": 90.0,
+        "codes": 16
+      },
+      "gap_per_1000": 381557.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Cardiac Surgery is busy, at the 90th percentile, yet across 16 codes Mass General Brigham Health Plan pays 81.3 percent of the commercial median. Contracting should check whether a carve-out, bundled rate, or different fee schedule explains this before acting.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "x-3",
+      "workspace": "cross",
+      "subject": "Interventional Cardiology x Aetna",
+      "headline": "Interventional Cardiology is busy (median 50th percentile) but Aetna pays it 89 percent of the commercial median",
+      "numbers": {
+        "specialty": "Interventional Cardiology",
+        "payer": "Aetna",
+        "gap_per_1000_services": 294762.0,
+        "weighted_rate_index": 88.7,
+        "specialty_wrvu_percentile": 50.0,
+        "codes": 25
+      },
+      "gap_per_1000": 294762.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 25 codes, Aetna pays Interventional Cardiology 88.7 percent of the commercial median, even though the specialty's workload sits at the 50th percentile. Before acting, contracting should confirm whether a carve-out, a bundled rate, or a different fee schedule explains the lower payment.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "x-4",
+      "workspace": "cross",
+      "subject": "Cardiac Surgery x Cigna",
+      "headline": "Cardiac Surgery is busy (median 90th percentile) but Cigna pays it 87 percent of the commercial median",
+      "numbers": {
+        "specialty": "Cardiac Surgery",
+        "payer": "Cigna",
+        "gap_per_1000_services": 266675.0,
+        "weighted_rate_index": 87.1,
+        "specialty_wrvu_percentile": 90.0,
+        "codes": 16
+      },
+      "gap_per_1000": 266675.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Cardiac Surgery is busy, at the 90th percentile for workload, yet across 16 codes Cigna pays 87.1 percent of the commercial median rate. Before acting, contracting should check whether a carve-out, bundled rate, or different fee schedule explains the lower pay.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "x-5",
+      "workspace": "cross",
+      "subject": "Neurosurgery x Mass General Brigham Health Plan",
+      "headline": "Neurosurgery is busy (median 60th percentile) but Mass General Brigham Health Plan pays it 84 percent of the commercial median",
+      "numbers": {
+        "specialty": "Neurosurgery",
+        "payer": "Mass General Brigham Health Plan",
+        "gap_per_1000_services": 195924.0,
+        "weighted_rate_index": 83.5,
+        "specialty_wrvu_percentile": 60.0,
+        "codes": 31
+      },
+      "gap_per_1000": 195924.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 31 neurosurgery codes, Mass General Brigham Health Plan pays 83.5 percent of the commercial median, though the specialty's workload sits at the 60th percentile. Contracting should confirm whether a carve-out, bundled rate, or different fee schedule explains the lower payment.",
+      "explanation_rejected": null
+    },
+    {
+      "id": "x-6",
+      "workspace": "cross",
+      "subject": "Neurosurgery x Cigna",
+      "headline": "Neurosurgery is busy (median 60th percentile) but Cigna pays it 89 percent of the commercial median",
+      "numbers": {
+        "specialty": "Neurosurgery",
+        "payer": "Cigna",
+        "gap_per_1000_services": 129324.0,
+        "weighted_rate_index": 89.3,
+        "specialty_wrvu_percentile": 60.0,
+        "codes": 31
+      },
+      "gap_per_1000": 129324.0,
+      "status": "awaiting analyst approval",
+      "explanation": "Across 31 codes, Cigna pays Neurosurgery 89.3 percent of the commercial median rate, even though its work volume sits at the 60th percentile. Before acting, the contracting team should check whether a carve-out, bundled rate, or different fee schedule explains the lower payment.",
+      "explanation_rejected": null
+    }
+  ],
+  "cost_usd": 0.2488
+}

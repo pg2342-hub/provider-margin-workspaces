@@ -1,0 +1,93 @@
+# The semantic layer. Agents ask for cubes, measures, dimensions and filters by these names;
+# pmw/semantic.py compiles and runs the SQL. No agent ever writes SQL against these tables.
+#
+# Rate benchmark: professional rates on the main campus are read against the Medicare FACILITY fee
+# (New Hampshire locality), because care there is hospital-based. "Commercial peer rate" is the median
+# commercial rate for the same code and setting across every commercial payer in the same file.
+
+cubes:
+  payer_rates:
+    description: Professional fee rates each payer and product pays for each CPT code, from the hospital's price transparency file, benchmarked to Medicare and to the other commercial payers.
+    grain: one row per code x setting x payer x product
+    sources: [rates.parquet, medicare_fee.parquet, service_line.parquet, gross_charge.parquet, provider_service.parquet]
+    dimensions:
+      payer: {sql: r.payer, description: Insurance company named in the file (Aetna, Anthem, Cigna, Harvard Pilgrim and others), synonyms: [insurer, carrier, health plan company]}
+      product: {sql: r.product, description: "Line of business: commercial, medicare_advantage, medicaid or exchange", synonyms: [line of business, plan type], values: [commercial, medicare_advantage, medicaid, exchange]}
+      code: {sql: r.code, description: CPT code, synonyms: [cpt, hcpcs, procedure code]}
+      description: {sql: m.description, description: Short CPT description from the Medicare fee schedule, synonyms: [procedure, service name]}
+      setting: {sql: r.setting, description: inpatient or outpatient professional service, values: [inpatient, outpatient]}
+      service_category: {sql: s.category, description: "Restructured BETOS category (for example Procedures, Evaluation and Management, Imaging, Tests, Treatments)", synonyms: [service line, category]}
+      service_subcategory: {sql: s.subcategory, description: "Restructured BETOS subcategory (for example Musculoskeletal, Gastrointestinal, Office/outpatient services)", synonyms: [sub service line, specialty area]}
+      service_family: {sql: s.family, description: Restructured BETOS family, the finest service grouping}
+    measures:
+      median_rate: {sql: "median(r.rate)", unit: usd, description: "Median negotiated dollar rate per service (what the payer contracted to pay, not the hospital's list price)", synonyms: [negotiated rate, contracted rate, allowed amount, paid rate]}
+      pct_of_medicare: {sql: "round(100 * median(r.rate / nullif(m.fee_facility, 0)), 1)", unit: pct, description: Median negotiated rate as a percent of the Medicare facility fee for New Hampshire, synonyms: [percent of medicare, medicare multiple]}
+      rate_index: {sql: "round(100 * median(r.rate / nullif(pr.peer_rate, 0)), 1)", unit: index, description: "Median of the payer's rate divided by the commercial peer rate for the same code, times 100 (100 = pays the commercial median; below 100 = pays less than other commercial payers)", synonyms: [rate index, rate vs peers, relative rate]}
+      gap_per_service: {sql: "round(median(greatest(pr.peer_rate - r.rate, 0)), 2)", unit: usd, description: Median dollars per service by which the payer pays below the commercial peer rate (0 when at or above)}
+      gap_per_1000_services: {sql: "round(1000 * sum(greatest(pr.peer_rate - r.rate, 0) * coalesce(v.services, 0)) / nullif(sum(coalesce(v.services, 0)), 0), 0)", unit: usd, description: "Dollars below the commercial peer rate per 1,000 services, weighting each code by how often campus clinicians bill it to Medicare (commercial volume is not public, so this ranks gaps; it is not a dollar total)", synonyms: [opportunity, dollar gap, sized gap, volume-weighted gap]}
+      codes: {sql: "count(DISTINCT r.code)", unit: count, description: Number of distinct CPT codes}
+      gross_charge: {sql: "median(g.gross_charge)", unit: usd, description: "The hospital's list price (chargemaster) for the code. Not what any payer pays.", synonyms: [list price, chargemaster, billed charge]}
+      medicare_fee: {sql: "median(m.fee_facility)", unit: usd, description: Medicare facility fee for New Hampshire for the code}
+    from: |
+      rates r
+      LEFT JOIN medicare_fee m ON m.code = r.code
+      LEFT JOIN service_line s ON s.code = r.code
+      LEFT JOIN gross_charge g ON g.code = r.code
+      LEFT JOIN peer_rate pr ON pr.code = r.code AND pr.setting = r.setting
+      LEFT JOIN code_volume v ON v.code = r.code
+
+  productivity:
+    description: Medicare work RVUs per clinician on the main campus, with each clinician's percentile among northern New England peers in the same specialty.
+    grain: one row per clinician (provider_id is an anonymous label)
+    sources: [provider.parquet]
+    dimensions:
+      provider_id: {sql: p.provider_id, description: Anonymous clinician label (C-0001 and so on), synonyms: [clinician, physician, provider, doctor]}
+      specialty: {sql: p.specialty, description: Medicare provider type (for example Cardiology, Orthopedic Surgery, Gastroenterology), synonyms: [provider type, department]}
+      clinician_percentile: {sql: p.wrvu_percentile, description: "One clinician's own wRVU peer percentile. Filter on this to count clinicians above or below a percentile (the wrvu_percentile measure is a median over a group).", synonyms: [below percentile, above percentile, percentile cutoff]}
+    measures:
+      medicare_wrvu: {sql: "round(sum(p.medicare_wrvu), 1)", unit: wrvu, description: "Work RVUs on Medicare fee-for-service claims (2026 work RVUs applied to the latest year of CMS service counts). Partial: commercial work is not public.", synonyms: [wrvu, work rvus, productivity]}
+      wrvu_percentile: {sql: "median(p.wrvu_percentile)", unit: percentile, description: Percentile of Medicare wRVUs among peers of the same specialty in NH, VT and ME (null when fewer than 10 peers), synonyms: [peer percentile, productivity percentile]}
+      providers: {sql: "count(*)", unit: count, description: Number of clinicians}
+      services: {sql: "sum(p.services)", unit: count, description: Medicare services billed}
+      median_wrvu: {sql: "round(median(p.medicare_wrvu), 1)", unit: wrvu, description: Median Medicare wRVUs per clinician}
+    from: |
+      provider p
+
+  provider_codes:
+    description: What each campus clinician billed to Medicare, by CPT code, with the work RVUs it carries.
+    grain: one row per clinician x code x place of service
+    sources: [provider_service.parquet, provider.parquet, medicare_fee.parquet, service_line.parquet]
+    dimensions:
+      provider_id: {sql: ps.provider_id, description: Anonymous clinician label, synonyms: [clinician, physician]}
+      specialty: {sql: p.specialty, description: Medicare provider type}
+      code: {sql: ps.code, description: CPT code}
+      description: {sql: m.description, description: CPT description}
+      place: {sql: ps.place, description: "F = facility, O = office", values: [F, O]}
+      service_category: {sql: s.category, description: Restructured BETOS category}
+      service_subcategory: {sql: s.subcategory, description: Restructured BETOS subcategory}
+    measures:
+      services: {sql: "sum(ps.services)", unit: count, description: Medicare services billed}
+      wrvu: {sql: "round(sum(ps.services * m.work_rvu), 1)", unit: wrvu, description: Work RVUs from those services}
+      providers: {sql: "count(DISTINCT ps.provider_id)", unit: count, description: Clinicians billing the code}
+    from: |
+      provider_service ps
+      JOIN provider p ON p.provider_id = ps.provider_id
+      JOIN medicare_fee m ON m.code = ps.code
+      LEFT JOIN service_line s ON s.code = ps.code
+
+  specialty_rates:
+    description: "Cross-workspace view: for each campus specialty, how each payer's rates compare on the codes that specialty actually bills, weighted by its Medicare volume, next to the specialty's productivity."
+    grain: one row per specialty x payer x product
+    sources: [provider_service.parquet, provider.parquet, rates.parquet, peer_rate]
+    dimensions:
+      specialty: {sql: x.specialty, description: Medicare provider type, synonyms: [department, provider type]}
+      payer: {sql: x.payer, description: Insurance company}
+      product: {sql: x.product, description: Line of business, values: [commercial, medicare_advantage, medicaid, exchange]}
+    measures:
+      weighted_rate_index: {sql: "round(100 * sum(x.services * x.rate) / nullif(sum(x.services * x.peer_rate), 0), 1)", unit: index, description: "Volume-weighted payer rate vs the commercial peer rate on the specialty's own codes (100 = at the commercial median)", synonyms: [rate index]}
+      gap_per_1000_services: {sql: "round(1000 * sum(x.services * greatest(x.peer_rate - x.rate, 0)) / nullif(sum(x.services), 0), 0)", unit: usd, description: "Dollars below the commercial peer rate per 1,000 of the specialty's services, weighted by its Medicare code mix (a ranking, not a dollar total)", synonyms: [volume-weighted gap, dollar gap]}
+      specialty_wrvu_percentile: {sql: "median(x.specialty_pctl)", unit: percentile, description: Median wRVU peer percentile of the specialty's campus clinicians}
+      codes: {sql: "count(DISTINCT x.code)", unit: count, description: Codes compared}
+      services: {sql: "sum(x.services)", unit: count, description: Medicare services behind the comparison}
+    from: |
+      specialty_code_rates x
